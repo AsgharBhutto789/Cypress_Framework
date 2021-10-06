@@ -1,0 +1,628 @@
+{
+  "stats": {
+    "suites": 7,
+    "tests": 16,
+    "passes": 14,
+    "pending": 2,
+    "failures": 0,
+    "start": "2021-09-23T07:22:12.096Z",
+    "end": "2021-09-23T07:40:33.438Z",
+    "duration": 344087,
+    "testsRegistered": 16,
+    "passPercent": 87.5,
+    "pendingPercent": 12.5,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "86a272b2-4c7e-4de0-a0a4-ac8c7e013751",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0eb29d36-0879-47f0-9c23-91685b8e6ff5",
+          "title": "VeeAdmin Create Session",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Appointment After Login",
+              "fullTitle": "VeeAdmin Create Session Add Appointment After Login",
+              "timedOut": null,
+              "duration": 21817,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\ndashboardpage.newSession();\nsessionpage.selectEndpointAndSpeciality('MyEndpoint');\nsessionpage.createNewSession(this.session_data.firstname, this.session_data.lastname, this.session_data.dob, this.session_data.MRN, this.session_data.requestreason, this.session_data.physicianname, this.session_data.physiciancell);\nconsole.log('Creating New Session Request');\ndashboardpage.verifyEndpointName(this.session_data.MRN, this.session_data.ednpointname);\nconsole.log('Checking the Value Presence based on created MRN by iterating rows., Verify that the Session record must be displayed along with Endpoint Name'); //cy.get('.name').should('have.text', 'Khatri, R')",
+              "err": {},
+              "uuid": "4b9a88ca-ddea-441d-8f40-2301d3531911",
+              "parentUUID": "0eb29d36-0879-47f0-9c23-91685b8e6ff5",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "4b9a88ca-ddea-441d-8f40-2301d3531911"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 21817,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "f2d1cb7e-e3c5-466f-a824-39c6dc5b5909",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilities.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilities.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+          "title": "VeeAdmin CRUD Facility",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Facility",
+              "fullTitle": "VeeAdmin CRUD Facility Add Facility",
+              "timedOut": null,
+              "duration": 43198,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"facility\");\nconsole.log('Navigated on Facility Tab');\nloginpage.clickonHumbergerbtn();\nfacilitiespage.clickonAddFacilityBtn();\nconsole.log('Click on AddFacility Button');\naddfacilitiespage.AddFacility(this.facility_data.name, this.facility_data.address, this.facility_data.physiciancell, this.facility_data.zipcode, this.facility_data.state, this.facility_data.Tableausite, this.facility_data.partnersite, this.facility_data.Speciality, this.facility_data.city);\nconsole.log('Adding Facility');\naction.ShouldVisibleInTable(facilitiespage.checkIspresence, 'td', this.facility_data.city);\nconsole.log('Check the facility must be created and displayed inside the table.');\nfacilitiespage.verifyFacilityName(this.facility_data.city, this.facility_data.name);\nconsole.log('Checking the Value Presence based on craeted facility added city by iterating rows., Verify that the Facility record must be displayed along with Facility Name');\naction.wait();",
+              "err": {},
+              "uuid": "d46dfe74-e50a-44ed-bcac-63bf5462cd58",
+              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Edit Facility",
+              "fullTitle": "VeeAdmin CRUD Facility Edit Facility",
+              "timedOut": null,
+              "duration": 7960,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "facilitiespage.clickonEditFacilityBtn(this.facility_data.city);\nconsole.log('Click on Edit Facility');\naddfacilitiespage.UpdateFacility(this.facility_data.newfacility);\nconsole.log('Updating Partnersite');\nfacilitiespage.verifyUpdatedFacilityName(this.facility_data.city, this.facility_data.newfacility);\nconsole.log('Verify that the Facility Name must be Updated');\naction.wait();",
+              "err": {},
+              "uuid": "27b6c101-bd9d-4d07-8995-84f8e5563416",
+              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Delete Facility",
+              "fullTitle": "VeeAdmin CRUD Facility Delete Facility",
+              "timedOut": null,
+              "duration": 711,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "facilitiespage.clickonRemoveFacilityBtn(this.facility_data.city);\nconsole.log('Click on Remove Facility Button');\naction.ClickElementBy_Xpath(facilitiespage.dialog_Deleteoption);\nconsole.log('Deleted Facility');\naction.ShouldNotVisible(facilitiespage.verifyFacility);\nconsole.log('Verify that the created facility must be Deleted');",
+              "err": {},
+              "uuid": "c498299b-42d1-41a7-b920-e5748df7df1e",
+              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d46dfe74-e50a-44ed-bcac-63bf5462cd58",
+            "27b6c101-bd9d-4d07-8995-84f8e5563416",
+            "c498299b-42d1-41a7-b920-e5748df7df1e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 51869,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "8901d92d-a7c6-450d-b012-b628d780fcd6",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDPartnersite.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDPartnersite.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+          "title": "VeeAdmin CRUD Partnersite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Partnersite",
+              "fullTitle": "VeeAdmin CRUD Partnersite Add Partnersite",
+              "timedOut": null,
+              "duration": 36406,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"partnersite\");\nconsole.log('Navigated on Partnersite Tab');\nloginpage.clickonHumbergerbtn();\npartnersitepage.clickonAddPartnersiteBtn();\nconsole.log('Click on AddPartnersite Button');\naddPartnersitepage.AddNewPartnersite(this.partnersite_data.name, this.partnersite_data.description, this.partnersite_data.physiciancell, this.partnersite_data.address, this.partnersite_data.zipcode);\nconsole.log('Adding New Partnersite');\naction.ShouldVisibleInTable(partnersitepage.checkIspresence, 'td', this.partnersite_data.name);\nconsole.log('Check the partnersite must be created and displayed inside the table.');\npartnersitepage.verifyPartnersiteState(this.partnersite_data.description, this.partnersite_data.state);\nconsole.log('Checking the Value Presence based on created description by iterating rows., Verify that the Partnersite record must be displayed along with State');\naction.wait();",
+              "err": {},
+              "uuid": "eb549c29-d97a-45c2-ad3a-323fb3026a7b",
+              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Edit Partnersite",
+              "fullTitle": "VeeAdmin CRUD Partnersite Edit Partnersite",
+              "timedOut": null,
+              "duration": 8957,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "partnersitepage.clickonEditPartnersiteBtn(this.partnersite_data.description);\nconsole.log('Click on Edit Partnersite');\naddPartnersitepage.UpdatePartnersite(this.partnersite_data.newpartnersite, this.partnersite_data.cityname);\nconsole.log('Updating Partnersite');\npartnersitepage.verifyPartnersiteCity(this.partnersite_data.description, this.partnersite_data.cityname);\nconsole.log('Verify that the Description and City Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
+              "err": {},
+              "uuid": "3e43706a-59d4-4b80-8a65-6399239c19ff",
+              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Delete Partnersite",
+              "fullTitle": "VeeAdmin CRUD Partnersite Delete Partnersite",
+              "timedOut": null,
+              "duration": 787,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "partnersitepage.clickonRemovePartnersiteBtn(this.partnersite_data.description);\nconsole.log('Click on Delete Partnersite Button');\naction.ClickElementBy_Xpath(partnersitepage.dialog_Deleteoption);\nconsole.log('Deleting Partnersite');\naction.ShouldNotVisible(partnersitepage.verifyPartnersiteName);\nconsole.log('Verify that the created partnersite must be Deleted');",
+              "err": {},
+              "uuid": "1939dea0-df42-4d75-b06f-f1f9602cde22",
+              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "eb549c29-d97a-45c2-ad3a-323fb3026a7b",
+            "3e43706a-59d4-4b80-8a65-6399239c19ff",
+            "1939dea0-df42-4d75-b06f-f1f9602cde22"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 46150,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "47e79290-9831-4d40-b46d-d2d4be448e85",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_Login.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_Login.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "797b0d5c-3795-4991-be33-279038697dff",
+          "title": "VeeAdmin Application Login Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "VeeAdmin Login",
+              "fullTitle": "VeeAdmin Application Login Test VeeAdmin Login",
+              "timedOut": null,
+              "duration": 17893,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nloginpage.clickonLogoutBtn();\nconsole.log('Clicked on Logout Button');",
+              "err": {},
+              "uuid": "7323ea01-5b51-49d0-9d95-2e7d569ff2a6",
+              "parentUUID": "797b0d5c-3795-4991-be33-279038697dff",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "7323ea01-5b51-49d0-9d95-2e7d569ff2a6"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 17893,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "63fca604-3280-4a68-ae26-518b1e321828",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_Specialists.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_Specialists.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "7bd47ad4-bd65-4d2a-9564-5971853cb63b",
+          "title": "VeeAdmin Specialists Searching and Pagination",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Search Cardionlogy Specialist",
+              "fullTitle": "VeeAdmin Specialists Searching and Pagination Search Cardionlogy Specialist",
+              "timedOut": null,
+              "duration": 43840,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"speciality\");\nconsole.log('Navigated on Specialities Tab');\nloginpage.clickonHumbergerbtn();\nspecialistspage.searchSpecialist(this.specialists_data.partnersite, this.specialists_data.facility, this.specialists_data.speciality, this.specialists_data.searchname);\nconsole.log('Search the Cardiology Specialist');\naction.ShouldVisibleInTable_ByXpath(specialistspage.checkIspresence, 'td', this.specialists_data.searchname);\nconsole.log('Verify the Searched Specialist must be filtered and displayed and Search name must be matches with the created one.');\naction.ShouldVisibleInTable_ByXpath(specialistspage.checkIspresence, 'td', this.specialists_data.speciality);\nconsole.log('Verify the Searched Specialist must be filtered and displayed and Search specailist type must be matches with the created one.'); // action.wait()",
+              "err": {},
+              "uuid": "bb5db583-90fe-4da3-9281-4b193d203363",
+              "parentUUID": "7bd47ad4-bd65-4d2a-9564-5971853cb63b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Pagination, Item Per Page Option and Its Verification",
+              "fullTitle": "VeeAdmin Specialists Searching and Pagination Pagination, Item Per Page Option and Its Verification",
+              "timedOut": null,
+              "duration": 26719,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "specialistspage.selectAllPartnersite();\nconsole.log('Selecting the All Partnersite option');\nspecialistspage.clickNextpage();\nconsole.log('Clicking on Next Pagination button');\naction.Contains(specialistspage.paginator, \" 6 – 10 \");\nconsole.log('Paginator Label text contains Expexted label text on the bases of Item per page selection');\naction.ShouldEnabled(specialistspage.nextPage);\nconsole.log('Next Page Button must be enabled and ready for more click operations');\naction.wait();\nspecialistspage.clickPreviouspage();\nconsole.log('Clicking on Previous Pagination button');\naction.Contains(specialistspage.paginator, \" 1 – 5 \");\nconsole.log('Paginator Label text contains Expexted label text on the bases of Item per page selection');\naction.ShouldDisabled(specialistspage.previousPage);\nconsole.log('Previous Page Button must be disabled');\naction.wait();\nspecialistspage.itemPerpage();\nconsole.log('Selecting the 25 Item Per page option');\naction.ShouldVerifyCount_ByXpath(specialistspage.checkIspresence, 'mat-expansion-panel', 25);\nconsole.log('Verify the item per page Specialist rows count must be matches with the selected Item Option \"25\" '); // recurse(\n//    ()=> cy.get('button[aria-label=\"Next page\"]'),\n//     ($next)=> $next.hasClass('disabled'),{\n//         post(){\n//             cy.get('button[aria-label=\"Next page\"]').click()\n//             cy.wait(5000)\n//         }\n//     }\n// ) \n// cy.get('button[aria-label=\"Next page\"]')\n// .invoke('attr', 'disabled')\n// .then(disabled =>{\n//     disabled ? cy.log('buttonIsDiabled') : cy.get('button[aria-label=\"Next page\"]').click()\n// })",
+              "err": {},
+              "uuid": "ecb9f41d-e041-4051-a99f-41e69d309b85",
+              "parentUUID": "7bd47ad4-bd65-4d2a-9564-5971853cb63b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "bb5db583-90fe-4da3-9281-4b193d203363",
+            "ecb9f41d-e041-4051-a99f-41e69d309b85"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 70559,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "46f7c61a-1613-4ea9-98a7-74482c20958d",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+          "title": "VeeAdmin Application CRUD User Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add New User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Add New User",
+              "timedOut": null,
+              "duration": 67815,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"user\");\nconsole.log('Navigated on User Tab');\nloginpage.clickonHumbergerbtn();\nuserpage.addUser();\nnewuserpage.AddNewUser(this.user_data.email, this.user_data.phone, this.user_data.firstname, this.user_data.lastname, this.user_data.zip, this.user_data.employer, this.user_data.credentials, this.user_data.title, this.user_data.State, this.user_data.usertype);\nnewuserpage.AddadditionalUserInfo(this.user_data.dea, this.user_data.npi, this.user_data.pgroup, this.user_data.State, this.user_data.licensednumber);\nuserpage.searchAdduser(this.user_data.firstname);\naction.wait();\nuserpage.verifyAddedUserName(this.user_data.email, this.user_data.firstname);",
+              "err": {},
+              "uuid": "d79bcd72-76d1-4595-8515-ce834fa8ab33",
+              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Search and Verify added User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Search and Verify added User",
+              "timedOut": null,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "d91d7aa8-af14-41b3-93ff-85f86258d6c3",
+              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Edit User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Edit User",
+              "timedOut": null,
+              "duration": 14341,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "userpage.clickonEditUserBtn(this.user_data.email);\nconsole.log('Click on Edit User');\nnewuserpage.UpdateUser(this.user_data.newemployer);\nconsole.log('Updating User');\nuserpage.verifyUpdatedEmployee(this.user_data.email, this.user_data.newemployer);\nconsole.log('Verify that the Employee Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
+              "err": {},
+              "uuid": "9efd9f8b-3045-45bc-a0ca-b67427a7e9ba",
+              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d79bcd72-76d1-4595-8515-ce834fa8ab33",
+            "9efd9f8b-3045-45bc-a0ca-b67427a7e9ba"
+          ],
+          "failures": [],
+          "pending": [
+            "d91d7aa8-af14-41b3-93ff-85f86258d6c3"
+          ],
+          "skipped": [],
+          "duration": 82156,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "0b4e0ebf-9950-497f-8582-16a846e484ed",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
+          "title": "VeeAdmin Application CRUD User Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add New User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Add New User",
+              "timedOut": null,
+              "duration": 43850,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"user\");\nconsole.log('Navigated on User Tab');\nloginpage.clickonHumbergerbtn();\nuserpage.addUser();\nnewuserpage.AddNewUser(this.user_data.email, this.user_data.phone, this.user_data.firstname, this.user_data.lastname, this.user_data.zip, this.user_data.employer, this.user_data.credentials, this.user_data.title, this.user_data.State, this.user_data.usertype);\nnewuserpage.AddadditionalUserInfo(this.user_data.dea, this.user_data.npi, this.user_data.pgroup, this.user_data.State, this.user_data.licensednumber);\nuserpage.searchAdduser(this.user_data.firstname);\naction.wait();\nuserpage.verifyAddedUserName(this.user_data.email, this.user_data.firstname);",
+              "err": {},
+              "uuid": "851cd246-3dc1-4ef7-bc11-c5ebcbe16c57",
+              "parentUUID": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Search and Verify added User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Search and Verify added User",
+              "timedOut": null,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "fd0d96bd-5bf5-4eda-99f9-9e14a398fb39",
+              "parentUUID": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Edit User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Edit User",
+              "timedOut": null,
+              "duration": 9793,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "userpage.clickonEditUserBtn(this.user_data.email);\nconsole.log('Click on Edit User');\nnewuserpage.UpdateUser(this.user_data.newemployer);\nconsole.log('Updating User');\nuserpage.verifyUpdatedEmployee(this.user_data.email, this.user_data.newemployer);\nconsole.log('Verify that the Employee Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
+              "err": {},
+              "uuid": "278d09c7-d194-494e-a540-35d81177fb16",
+              "parentUUID": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "851cd246-3dc1-4ef7-bc11-c5ebcbe16c57",
+            "278d09c7-d194-494e-a540-35d81177fb16"
+          ],
+          "failures": [],
+          "pending": [
+            "fd0d96bd-5bf5-4eda-99f9-9e14a398fb39"
+          ],
+          "skipped": [],
+          "duration": 53643,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "report",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "6.2.2"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "reportFilename": "report",
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "charts": true
+      },
+      "version": "5.2.0"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+    "name": "AAA Facility",
+    "address": "601 wing",
+    "zipcode": "10001",
+    "state" : "Alaska",
+    "city" : "Khi",
+    "physiciancell": "3463911243",
+    "newpartnersite": "AAAA Hospital",
+    "cityname": "khi",
+    "partnersite": "AAH Hospital",
+    "State": "Alaska",
+    "Tableausite": "XRay",
+    "Speciality": "Cardiology",
+    "newfacility": "AAAA Facility"
+
+
+  }

@@ -1,0 +1,146 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 1,
+    "failures": -1,
+    "start": "2021-09-23T07:39:06.466Z",
+    "end": "2021-09-23T07:40:33.438Z",
+    "duration": 86972,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 33.33333333333333,
+    "other": 1,
+    "hasOther": true,
+    "skipped": 1,
+    "hasSkipped": true
+  },
+  "results": [
+    {
+      "uuid": "46f7c61a-1613-4ea9-98a7-74482c20958d",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+          "title": "VeeAdmin Application CRUD User Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add New User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Add New User",
+              "timedOut": null,
+              "duration": 67815,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"user\");\nconsole.log('Navigated on User Tab');\nloginpage.clickonHumbergerbtn();\nuserpage.addUser();\nnewuserpage.AddNewUser(this.user_data.email, this.user_data.phone, this.user_data.firstname, this.user_data.lastname, this.user_data.zip, this.user_data.employer, this.user_data.credentials, this.user_data.title, this.user_data.State, this.user_data.usertype);\nnewuserpage.AddadditionalUserInfo(this.user_data.dea, this.user_data.npi, this.user_data.pgroup, this.user_data.State, this.user_data.licensednumber);\nuserpage.searchAdduser(this.user_data.firstname);\naction.wait();\nuserpage.verifyAddedUserName(this.user_data.email, this.user_data.firstname);",
+              "err": {},
+              "uuid": "d79bcd72-76d1-4595-8515-ce834fa8ab33",
+              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Search and Verify added User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Search and Verify added User",
+              "timedOut": null,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "d91d7aa8-af14-41b3-93ff-85f86258d6c3",
+              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Edit User",
+              "fullTitle": "VeeAdmin Application CRUD User Test Edit User",
+              "timedOut": null,
+              "duration": 14341,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "userpage.clickonEditUserBtn(this.user_data.email);\nconsole.log('Click on Edit User');\nnewuserpage.UpdateUser(this.user_data.newemployer);\nconsole.log('Updating User');\nuserpage.verifyUpdatedEmployee(this.user_data.email, this.user_data.newemployer);\nconsole.log('Verify that the Employee Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
+              "err": {},
+              "uuid": "9efd9f8b-3045-45bc-a0ca-b67427a7e9ba",
+              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d79bcd72-76d1-4595-8515-ce834fa8ab33",
+            "9efd9f8b-3045-45bc-a0ca-b67427a7e9ba"
+          ],
+          "failures": [],
+          "pending": [
+            "d91d7aa8-af14-41b3-93ff-85f86258d6c3"
+          ],
+          "skipped": [],
+          "duration": 82156,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "report",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "6.2.2"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "reportFilename": "report",
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "charts": true
+      },
+      "version": "5.2.0"
+    }
+  }
+}

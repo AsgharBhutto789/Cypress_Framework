@@ -1,0 +1,22 @@
+{
+    "email": "imrahn33@gmail.com",
+    "phone": "8004444444",
+    "firstname": "imran",
+    "lastname" : "khan",
+    "zip" : "10001",
+    "employer": "test",
+    "usertype": "Default",
+    "cityname": "khi",
+    "credentials": "D.O.",
+    "State": "Alaska",
+    "title": "Physician",
+    "dea": "123456789",
+    "npi": "123456789",
+    "specialty": "Cardiology",
+    "pgroup": "Test",
+    
+    "licensednumber": "123456",
+    "newemployer": "Skill"
+
+
+  }

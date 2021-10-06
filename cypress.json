@@ -1,0 +1,13 @@
+{
+  "reporter": "mochawesome",
+  "reporterOptions": {
+    "reportDir": "cypress/reports",
+    "reportFilename": "report",
+    "overwrite": false,
+    "html": false,
+    "json": true,
+    "charts": true
+  },
+  "video": true,
+  "projectId": "21b65x"
+}

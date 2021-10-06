@@ -1,0 +1,107 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2021-09-23T07:32:11.617Z",
+    "end": "2021-09-23T07:32:37.575Z",
+    "duration": 25958,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "86a272b2-4c7e-4de0-a0a4-ac8c7e013751",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0eb29d36-0879-47f0-9c23-91685b8e6ff5",
+          "title": "VeeAdmin Create Session",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Appointment After Login",
+              "fullTitle": "VeeAdmin Create Session Add Appointment After Login",
+              "timedOut": null,
+              "duration": 21817,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\ndashboardpage.newSession();\nsessionpage.selectEndpointAndSpeciality('MyEndpoint');\nsessionpage.createNewSession(this.session_data.firstname, this.session_data.lastname, this.session_data.dob, this.session_data.MRN, this.session_data.requestreason, this.session_data.physicianname, this.session_data.physiciancell);\nconsole.log('Creating New Session Request');\ndashboardpage.verifyEndpointName(this.session_data.MRN, this.session_data.ednpointname);\nconsole.log('Checking the Value Presence based on created MRN by iterating rows., Verify that the Session record must be displayed along with Endpoint Name'); //cy.get('.name').should('have.text', 'Khatri, R')",
+              "err": {},
+              "uuid": "4b9a88ca-ddea-441d-8f40-2301d3531911",
+              "parentUUID": "0eb29d36-0879-47f0-9c23-91685b8e6ff5",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "4b9a88ca-ddea-441d-8f40-2301d3531911"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 21817,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "report",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "6.2.2"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "reportFilename": "report",
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "charts": true
+      },
+      "version": "5.2.0"
+    }
+  }
+}

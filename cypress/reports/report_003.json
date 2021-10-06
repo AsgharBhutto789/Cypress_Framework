@@ -1,0 +1,145 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2021-09-23T07:34:37.552Z",
+    "end": "2021-09-23T07:35:26.776Z",
+    "duration": 49224,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8901d92d-a7c6-450d-b012-b628d780fcd6",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDPartnersite.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDPartnersite.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+          "title": "VeeAdmin CRUD Partnersite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Partnersite",
+              "fullTitle": "VeeAdmin CRUD Partnersite Add Partnersite",
+              "timedOut": null,
+              "duration": 36406,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"partnersite\");\nconsole.log('Navigated on Partnersite Tab');\nloginpage.clickonHumbergerbtn();\npartnersitepage.clickonAddPartnersiteBtn();\nconsole.log('Click on AddPartnersite Button');\naddPartnersitepage.AddNewPartnersite(this.partnersite_data.name, this.partnersite_data.description, this.partnersite_data.physiciancell, this.partnersite_data.address, this.partnersite_data.zipcode);\nconsole.log('Adding New Partnersite');\naction.ShouldVisibleInTable(partnersitepage.checkIspresence, 'td', this.partnersite_data.name);\nconsole.log('Check the partnersite must be created and displayed inside the table.');\npartnersitepage.verifyPartnersiteState(this.partnersite_data.description, this.partnersite_data.state);\nconsole.log('Checking the Value Presence based on created description by iterating rows., Verify that the Partnersite record must be displayed along with State');\naction.wait();",
+              "err": {},
+              "uuid": "eb549c29-d97a-45c2-ad3a-323fb3026a7b",
+              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Edit Partnersite",
+              "fullTitle": "VeeAdmin CRUD Partnersite Edit Partnersite",
+              "timedOut": null,
+              "duration": 8957,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "partnersitepage.clickonEditPartnersiteBtn(this.partnersite_data.description);\nconsole.log('Click on Edit Partnersite');\naddPartnersitepage.UpdatePartnersite(this.partnersite_data.newpartnersite, this.partnersite_data.cityname);\nconsole.log('Updating Partnersite');\npartnersitepage.verifyPartnersiteCity(this.partnersite_data.description, this.partnersite_data.cityname);\nconsole.log('Verify that the Description and City Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
+              "err": {},
+              "uuid": "3e43706a-59d4-4b80-8a65-6399239c19ff",
+              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Delete Partnersite",
+              "fullTitle": "VeeAdmin CRUD Partnersite Delete Partnersite",
+              "timedOut": null,
+              "duration": 787,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "partnersitepage.clickonRemovePartnersiteBtn(this.partnersite_data.description);\nconsole.log('Click on Delete Partnersite Button');\naction.ClickElementBy_Xpath(partnersitepage.dialog_Deleteoption);\nconsole.log('Deleting Partnersite');\naction.ShouldNotVisible(partnersitepage.verifyPartnersiteName);\nconsole.log('Verify that the created partnersite must be Deleted');",
+              "err": {},
+              "uuid": "1939dea0-df42-4d75-b06f-f1f9602cde22",
+              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "eb549c29-d97a-45c2-ad3a-323fb3026a7b",
+            "3e43706a-59d4-4b80-8a65-6399239c19ff",
+            "1939dea0-df42-4d75-b06f-f1f9602cde22"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 46150,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "report",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "6.2.2"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "reportFilename": "report",
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "charts": true
+      },
+      "version": "5.2.0"
+    }
+  }
+}

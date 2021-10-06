@@ -1,0 +1,145 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2021-09-23T07:33:03.090Z",
+    "end": "2021-09-23T07:33:59.221Z",
+    "duration": 56131,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f2d1cb7e-e3c5-466f-a824-39c6dc5b5909",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilities.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilities.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+          "title": "VeeAdmin CRUD Facility",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Facility",
+              "fullTitle": "VeeAdmin CRUD Facility Add Facility",
+              "timedOut": null,
+              "duration": 43198,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"facility\");\nconsole.log('Navigated on Facility Tab');\nloginpage.clickonHumbergerbtn();\nfacilitiespage.clickonAddFacilityBtn();\nconsole.log('Click on AddFacility Button');\naddfacilitiespage.AddFacility(this.facility_data.name, this.facility_data.address, this.facility_data.physiciancell, this.facility_data.zipcode, this.facility_data.state, this.facility_data.Tableausite, this.facility_data.partnersite, this.facility_data.Speciality, this.facility_data.city);\nconsole.log('Adding Facility');\naction.ShouldVisibleInTable(facilitiespage.checkIspresence, 'td', this.facility_data.city);\nconsole.log('Check the facility must be created and displayed inside the table.');\nfacilitiespage.verifyFacilityName(this.facility_data.city, this.facility_data.name);\nconsole.log('Checking the Value Presence based on craeted facility added city by iterating rows., Verify that the Facility record must be displayed along with Facility Name');\naction.wait();",
+              "err": {},
+              "uuid": "d46dfe74-e50a-44ed-bcac-63bf5462cd58",
+              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Edit Facility",
+              "fullTitle": "VeeAdmin CRUD Facility Edit Facility",
+              "timedOut": null,
+              "duration": 7960,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "facilitiespage.clickonEditFacilityBtn(this.facility_data.city);\nconsole.log('Click on Edit Facility');\naddfacilitiespage.UpdateFacility(this.facility_data.newfacility);\nconsole.log('Updating Partnersite');\nfacilitiespage.verifyUpdatedFacilityName(this.facility_data.city, this.facility_data.newfacility);\nconsole.log('Verify that the Facility Name must be Updated');\naction.wait();",
+              "err": {},
+              "uuid": "27b6c101-bd9d-4d07-8995-84f8e5563416",
+              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Delete Facility",
+              "fullTitle": "VeeAdmin CRUD Facility Delete Facility",
+              "timedOut": null,
+              "duration": 711,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "facilitiespage.clickonRemoveFacilityBtn(this.facility_data.city);\nconsole.log('Click on Remove Facility Button');\naction.ClickElementBy_Xpath(facilitiespage.dialog_Deleteoption);\nconsole.log('Deleted Facility');\naction.ShouldNotVisible(facilitiespage.verifyFacility);\nconsole.log('Verify that the created facility must be Deleted');",
+              "err": {},
+              "uuid": "c498299b-42d1-41a7-b920-e5748df7df1e",
+              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d46dfe74-e50a-44ed-bcac-63bf5462cd58",
+            "27b6c101-bd9d-4d07-8995-84f8e5563416",
+            "c498299b-42d1-41a7-b920-e5748df7df1e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 51869,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "report",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "6.2.2"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "reportFilename": "report",
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "charts": true
+      },
+      "version": "5.2.0"
+    }
+  }
+}

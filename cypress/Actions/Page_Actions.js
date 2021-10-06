@@ -1,0 +1,339 @@
+export class Action_Class{
+
+    
+    //function for click operation
+    ClickElement(locator){
+
+        var elem= locator
+         cy.get(elem).click();
+
+        }
+
+       
+    //function for click operation
+    ClickSampleElement(locator){
+
+      var elem= locator
+      elem.click();
+
+      }
+
+
+    //function for click to Radio Button
+     ClickRadioButton(locator){
+
+        var elem= locator
+        cy.get(elem).click();
+        
+        }
+
+   //function for Forcefully enabled the element and Set Text
+   ForceEnableAndSetText(locator, text){
+
+    var elem= locator
+     cy.get(elem).type({force: true}, text);
+
+}
+
+
+    //function for Forcefully enabled the element
+   ForceEnableElement(locator){
+
+          var elem= locator
+           cy.get(elem).click({force: true});
+  
+     }
+
+
+
+
+  //function for Forcefully enabled the element
+   ForceEnableElementBy_Xpath(locator){
+
+    var elem= locator
+     cy.xpath(elem).click({force: true});
+
+    }
+
+
+    //function for Inputting some text to textfields
+    SetText(locator, value){
+
+            let elem= locator
+            cy.get(elem).type(value);
+    
+    }
+
+
+
+    //function for checkbox click
+    Checked(locator, value){
+
+      let elem= locator
+      cy.get(elem).check(value);
+
+      }
+
+
+    //function for dropdown click
+    SelectDropDownValue(locator, value){
+
+      let elem= locator
+      cy.get(elem).select(value);
+
+      }
+
+
+     //function for clearing the text field
+     ClearText(locator){
+
+      var elem= locator
+      cy.get(elem).clear();
+      
+      }
+
+
+     //function for Inputting some text to textfields
+     SetTextBy_Xpath(locator, value){
+
+      let elem= locator
+      cy.xpath(elem).type(value);
+
+      }
+
+
+   //function for getting the Text
+    GetText(locator){
+
+            var elem= locator
+            cy.get(elem);
+            
+        
+    }
+
+    
+    //function for getting the Text
+    TabClick(locator){
+
+      var elem= locator
+      cy.get(elem).tab();
+      
+  
+      }
+
+
+
+    //function for getting the Text
+    EnterAndSearch(locator, value){
+
+      var elem= locator
+      cy.get(elem).type(value).type('{enter}')
+      
+  
+      }
+
+
+   //function for Wait till 2sec
+    wait(){
+
+           cy.wait(3000);   
+             
+        }
+
+
+    //function for Locate the element with Xpath and click on it
+     locateby_xpath(locator){
+
+          //  cy.xpath().click   
+            var elem= locator
+            cy.xpath(elem).click();
+         }
+
+
+
+   //function for Locate the element with Xpath and click on it
+   ClickElementBy_Xpath(locator){
+
+    //  cy.xpath().click   
+      var elem= locator
+      cy.xpath(elem).click();
+   }
+
+
+
+    //function for Locate the element with Xpath and reduce duplication and click on it
+    ClickLastElement(locator){
+
+      //  cy.xpath().click   
+        var elem= locator
+        cy.xpath(elem).last().click();
+     }
+
+
+    //function for Verifying the Text should contains the text
+        ShouldContains(locator, text)
+        {
+
+         let elem= locator
+        cy.get(elem).should('contains',text)
+       
+        }
+
+     //Check Enabled element
+     ShouldEnabled(locator)
+     {
+
+      let elem= locator
+     cy.get(elem).should('not.be.disabled')
+    
+     }
+
+      //Check Enabled element
+      ShouldDisabled(locator)
+      {
+ 
+       let elem= locator
+      cy.get(elem).should('be.disabled')
+     
+      }
+
+
+      //function for Verifying the Text should have the text
+      ShouldHave(locator, text)
+        {
+
+         let elem= locator
+        cy.get(elem).should('have.text',text)
+        }
+
+
+   //function for Verifying the element should be visible in DOM
+        ShouldVisible(locator)
+        {
+
+         let elem= locator
+        cy.get(elem).should('be.visible')
+                       
+         }
+
+
+    //function for Verifying the value presence anywhere in table
+    ShouldVisibleInTable(locator, tagname, text)
+    {
+
+     let elem= locator
+    cy.get(elem).contains(tagname, text).should('be.visible')
+                   
+     }
+      
+     
+
+    //function for Verifying the value presence anywhere in table
+    ShouldVisibleInTable_ByXpath(locator, tagname, text)
+    {
+
+     let elem= locator
+    cy.xpath(elem).contains(tagname, text).should('be.visible')
+                   
+     }
+         
+
+    //function for Verifying the count of rows presence anywhere in table using xpath
+    ShouldVerifyCount_ByXpath(locator, tagname, text)
+    {
+
+     let elem= locator
+    cy.xpath(elem).find(tagname).should('be.length', text)
+                   
+     }
+
+     //function for Verifying the Text contains
+     Contains(locator, text)
+     {
+ 
+      let elem= locator
+     cy.get(elem).contains(text);
+                    
+      }
+
+
+
+    //function for Verifying the element should be visible in DOM
+    ShouldNotVisible(locator)
+    {
+
+     let elem= locator
+    cy.xpath(elem).should('not.be.visible')
+                   
+     }
+
+
+//function for Verifying the Text should contains the text, and the element should be visible in DOM
+    ShouldVisibleAndContains(locator, text)
+         {
+ 
+          let elem= locator
+         cy.get(elem).should('be.visible').and('contains',text)
+                        
+          }
+
+
+    //function for click element that contains the text, and the element should be visible in DOM
+    ClickElement_ByContainsText(locator, text)
+    {
+
+     let elem= locator
+    cy.get(elem).contains(text).click()
+                   
+     }
+
+
+    //function for Verifying the Text must be equal to the expected text
+    ExpectEqual(locator, text)
+     {
+  
+      let elem= locator
+      cy.get(elem).then((el)=>{
+
+      expect(el.text()).equal(text)
+      })
+                         
+      }
+
+
+    //function for Verifying the element must be visible using expect assertion
+    ExpectVisible(locator)
+        {
+   
+        let elem= locator
+        cy.get(elem).then((el)=>{
+      
+        expect(el).to.be.visible
+        })
+                      
+        }
+
+
+//function for Verifying the Text must be equal to the expected text, and the element must be visible using expect assertion
+        ExpectVisibleAndEqual(locator, text)
+        {
+       
+        let elem= locator
+        cy.get(elem).then((el)=>{
+          
+        expect(el).to.be.visible
+        expect(el.text()).equal(text)
+        
+        })
+                          
+                              
+                }
+    //function for getting the Text
+    ClickonFirstName(locator, value){
+
+      var elem= locator
+      cy.xpath(elem).eq(1).type(value)
+      
+  
+      }
+    }
