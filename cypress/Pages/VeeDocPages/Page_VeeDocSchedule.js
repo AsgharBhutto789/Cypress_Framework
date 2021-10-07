@@ -7,11 +7,11 @@ export class VeeDoc_SchedulePage{
 
 
     // Following are the Locators for Schedule Page
-    inpatientSchedule_tab = '#mat-tab-label-10-0'
+    inpatientSchedule_tab = '//div[contains(text(),"Inpatient")]'
 
-    outpatientSchedule_tab = '#mat-tab-label-10-1'
+    outpatientSchedule_tab = '//div[contains(text(),"Outpatient")]'
 
-    daysOff_tab = '#mat-tab-content-10-2'
+    daysOff_tab = '//div[contains(text(),"Days Off")]'
 
     dateSelection = '//span[contains(text(),"17")]'
 
