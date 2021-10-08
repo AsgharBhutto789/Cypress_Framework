@@ -216,6 +216,15 @@ export class Action_Class{
                        
          }
 
+          //function for Verifying the element should be visible in DOM
+        ShouldVisible_byXpath(locator)
+        {
+
+         let elem= locator
+        cy.xpath(elem).should('be.visible')
+                       
+         }
+
 
     //function for Verifying the value presence anywhere in table
     ShouldVisibleInTable(locator, tagname, text)
@@ -336,4 +345,15 @@ export class Action_Class{
       
   
       }
+
+       //function for getting the Text
+    VerifyUrlChange(value){
+
+     // var elem= locator
+      cy.location().should((loc)=> {
+        expect(loc.hash).to.eq(value)
+      
+  
+      })
+    }
     }

@@ -6,17 +6,45 @@ const action= new Action_Class
 export class VeeDoc_OutpatientPage{
 
     // Following are the Locators for Outpatient Page
+
+    //Todays appointment tab
     todaysAppointment_tab = '//div[contains(text(),"Today")]'
-
-    searchAppointment_tab = '//div[contains(text(),"Search")]'
-
-    appointmentHistory_tab = '//div[contains(text(),"History")]'
-
-    unassignedNotes_tab = '//div[contains(text(),"Notes")]'
 
     quickButton_btn = '.btn-vm-icon'
 
     refresh_icon = '.icon_vm_refresh'
+
+
+
+    // Search Appointment tab
+    searchAppointment_tab = '//div[contains(text(),"Search")]'
+
+    chooseStartdate = 'input[data-placeholder="Choose start date"]'
+
+    chooseEnddate = 'input[data-placeholder="Choose end date"]'
+
+    patientFirstname = 'input[data-placeholder="Patient First Name"]'
+
+    patientLastname = 'input[data-placeholder="Patient Last Name"]'
+
+    reset = '//span[contains(text(),"reset")]'
+
+
+    // Search Appointment tab
+    appointmenthistory_tab = '//div[contains(text(),"History")]'
+
+    last7days = '//span[contains(text(),"7 Days")]'
+
+    last30days = '//span[contains(text(),"30 Days")]'
+
+    last12months = '//span[contains(text(),"12 Months")]'
+
+    search = 'input[placeholder="Search"]'
+
+    //Unassigned notes tab
+    unassignedNotes_tab = '//div[contains(text(),"Notes")]'
+
+
 
 //
 
