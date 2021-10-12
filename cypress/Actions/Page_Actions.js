@@ -179,6 +179,15 @@ export class Action_Class{
        
         }
 
+      //function for Verifying the Text should contains the text
+      ShouldContains_byXpath(locator, text)
+      {
+
+       let elem= locator
+      cy.xpath(elem).should('contains',text)
+     
+      }
+
      //Check Enabled element
      ShouldEnabled(locator)
      {
@@ -265,7 +274,14 @@ export class Action_Class{
                     
       }
 
-
+//function for Verifying the Text contains
+     Contains_byXpath(locator, text)
+     {
+ 
+      let elem= locator
+     cy.xpath(elem).contains(text);
+                    
+      }
 
     //function for Verifying the element should be visible in DOM
     ShouldNotVisible(locator)

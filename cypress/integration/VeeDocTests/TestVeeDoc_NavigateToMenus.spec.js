@@ -28,9 +28,6 @@ describe('VeeDoc Application Naviate to All Menus Test', function(){
  
      loginpage.clickonLoginBtn();
      console.log('Clicked on Login Button')
-    
-     action.ShouldHave(loginpage.getname, "Khatri, R")
-     console.log('User must be logged in with the Specified User, User name must be displayed')
 
      //Navigate to InPatient tab and its verification
      menu.navigateToTab("Inpatient")

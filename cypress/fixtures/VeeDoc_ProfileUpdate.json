@@ -1,0 +1,13 @@
+{
+    "fname": "QA",
+    "lname": "Zeeshan",
+    "zipcode": "10001",
+    "practicegroup": "update test",
+    
+    "originalfname" : "Zeeshan",
+    "oginallname" : "Hassan",
+    "originalzip": "45456",
+    "originalpgroup": "test"
+
+
+  }

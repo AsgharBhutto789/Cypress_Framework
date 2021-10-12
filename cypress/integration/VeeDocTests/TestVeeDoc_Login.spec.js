@@ -33,7 +33,7 @@ it('VeeDoc Login' , function(){
     loginpage.clickonLoginBtn();
     console.log('Clicked on Login Button')
    
-    action.ShouldHave(loginpage.getname, "Khatri, R")
+    action.ShouldHave(loginpage.getname, "Hassan, Z")
     console.log('User must be logged in with the Specified User, User name must be displayed')
     
    loginpage.clickonLogoutBtn();
