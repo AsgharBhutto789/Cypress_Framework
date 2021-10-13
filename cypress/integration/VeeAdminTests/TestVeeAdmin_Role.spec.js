@@ -56,26 +56,45 @@ describe('VeeAdmin Application CRUD User Test', function(){
     
         loginpage.clickonHumbergerbtn();
 
-
         newRolepage.ClickOnrole_tab();
-       
         action.wait();
-
+    
+   
+ 
         // newRolepage.ClickaddRole_btn();
+        //console.log('Clicked on Add role Button')
       
         
         // newRolepage.AddRole(this.AddRoll_data.roleName)
+        //console.log('insert Role Nubmer')
         // action.wait();
 
         // newRolepage.ClickOnSave_btn();
-        // action.wait();
+        //console.log('Clicked on save Button')
+        // action.wait();         
+})
+it('Add Permission' , function(){
+    newRolepage.ClickNewAddedRoll();
+    console.log('Clicked on last added role')
 
-        newRolepage.ClickNewAddedRoll();
+       newRolepage.ClickOnAddPermission_btn();
+       console.log('Clicked on add permission Button')
         action.wait();
 
-        newRolepage.ClickOnAddPermission_btn();
+        newRolepage.CheckOnPermission();
+        console.log('Check on permision checkbox')
         action.wait();
+
+        newRolepage.ClickOnAddNew_Btn()
+        console.log('Clicked on add new Button')
+
 
     })
+    it('delete Role' , function(){
+        newRolepage.ClickNewAddedRole();
+        console.log('Click on new added role')
 
-})
+        action.wait();
+        newRolepage.ClickOndelete_btn();
+        console.log('Clicked on delete Button')        
+    })})  
