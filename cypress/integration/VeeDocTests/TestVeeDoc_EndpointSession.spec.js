@@ -14,20 +14,20 @@ describe('VeeDoc Connect with Endpoint', function(){
 
     before(function(){
 // Fixture is used for search the files with the specified name within the fixturesFolder 
-    cy.fixture('VeeDoc_LoginData').then(function(data){
-
-    this.data=data
-    
- })
+    cy.fixture('VeeDoc_LoginData').as('login')
+   
+ 
 })
 // It blog defines that this is the test case
 it('VeeDoc Connect Endpoint' , function(){
 
-    loginpage.navigate(this.data.url);
+    const login = this.login.Login[0]
+
+    loginpage.navigate(login.url);
     console.log('Navigated to VeeDoc URL')
 
 
-    loginpage.enterEmailPass(this.data.email, this.data.pass);
+    loginpage.enterEmailPass(login.email, login.pass);
     console.log('Enter Email, Password to Login VeeDoc')
 
     loginpage.clickonLoginBtn();
@@ -36,7 +36,7 @@ it('VeeDoc Connect Endpoint' , function(){
     action.ShouldHave(loginpage.getname, "Khatri, R")
     console.log('User must be logged in with the Specified User, User name must be displayed')
 
-    menupage.Endpoint();
+    menupage.navigateToTab("Endpoint")
     console.log('Navigated on Endpoint Tab')
 
     endpointpage.Connect_EndpointSession()

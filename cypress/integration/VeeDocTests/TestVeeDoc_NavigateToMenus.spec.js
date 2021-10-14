@@ -11,19 +11,19 @@ describe('VeeDoc Application Naviate to All Menus Test', function(){
 
     before(function(){
 // Fixture is used for search the files with the specified name within the fixturesFolder 
-    cy.fixture('VeeDoc_LoginData').then(function(data){
-
-    this.data=data
-
- })
+    cy.fixture('VeeDoc_LoginData').as('login')
+   
+ 
 })
 
  it('VeeDoc Menus Navigation' , function(){
    
-     loginpage.navigate(this.data.url);
+    const login = this.login.Login[0]
+
+     loginpage.navigate(login.url);
      console.log('Navigated to VeeDoc URL')
  
-     loginpage.enterEmailPass(this.data.email, this.data.pass);
+     loginpage.enterEmailPass(login.email, login.pass);
      console.log('Enter Email, Password to Login VeeDoc')
  
      loginpage.clickonLoginBtn();

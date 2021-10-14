@@ -5,6 +5,8 @@ const action = new Action_Class
 export class VeeDoc_ProfilePage{
 
 // Following are the Locators for Profile Update Pages
+
+//Profile update Locators
     profile_icon = '.name-thumb'
 
     edit_btn = '//span[contains(text(),"Edit")]'
@@ -27,10 +29,12 @@ export class VeeDoc_ProfilePage{
 
     verify_zipchange = '//table[3]/tr[5]/td'
  //
- 
+
     //Function for Edit Profile
     editProfile(){
-
+        action.wait()
+        action.ClickElement(this.profile_icon)
+        action.wait()
         action.ClickElement(this.profile_icon)
         action.wait()
         action.ClickElementBy_Xpath(this.edit_btn)
@@ -40,8 +44,9 @@ export class VeeDoc_ProfilePage{
     //Function for Navigate to back
     goBack(){
 
-    action.ClickElementBy_Xpath(this.goback_btn)
-    action.wait()
+      action.wait()
+      action.ClickElementBy_Xpath(this.goback_btn)
+      action.wait()
 
 
         }
@@ -50,6 +55,7 @@ export class VeeDoc_ProfilePage{
   //Function for Profile Update
     updateProfilechanges(fname, lname, zip, pgroup){
 
+    action.wait()
     action.ClearText(this.firstname)
     action.SetText(this.firstname, fname)
     action.ClearText(this.lastname)
@@ -67,6 +73,7 @@ export class VeeDoc_ProfilePage{
   //Function for Back to original form for profile
   revertProfile(fname, lname, zip, pgroup){
 
+    action.wait()
     action.ClearText(this.firstname)
     action.SetText(this.firstname, fname)
     action.ClearText(this.lastname)

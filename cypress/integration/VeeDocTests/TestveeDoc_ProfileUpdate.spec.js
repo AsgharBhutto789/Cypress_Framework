@@ -12,13 +12,11 @@ const action= new Action_Class
 //Test Scenerio
 describe('VeeDoc Profile Details Update', function(){
 
-before(function(){
+beforeEach(function(){
 // Fixture is used for search the files with the specified name within the fixturesFolder 
-    cy.fixture('VeeDoc_LoginData').then(function(data){
-
-    this.data=data
-    
- })
+    cy.fixture('VeeDoc_LoginData').as('login')
+   
+ 
 })
 beforeEach(function(){
 
@@ -31,11 +29,12 @@ beforeEach(function(){
 // It blog defines that this is the test case
 it('VeeDoc Profile Update' , function(){
 
-    loginpage.navigate(this.data.url);
+    const login = this.login.Login[2]
+
+    loginpage.navigate(login.url);
     console.log('Navigated to VeeDoc URL')
 
-
-    loginpage.enterEmailPass(this.data.email, this.data.pass);
+    loginpage.enterEmailPass(login.email, login.pass);
     console.log('Enter Email, Password to Login VeeDoc')
 
     loginpage.clickonLoginBtn();
@@ -86,7 +85,7 @@ it('VeeDoc Profile Update' , function(){
     //Navigate to Logout tab and its verification
     menu.navigateToTab("Logout")
     action.VerifyUrlChange("#/login")
-    action.wait()
+   
     
     
     
