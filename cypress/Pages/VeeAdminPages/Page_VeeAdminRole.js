@@ -12,59 +12,58 @@ export class VeeAdmin_RolePage{
     addPermission_btn = '//span[contains(text(), "Add Permission")]'
     checkOnRoll = '//*[@class="vm-heading"]//tr[2]//td[3]//span[@class="mat-checkbox-inner-container mat-checkbox-inner-container-no-side-margin"]'
     delete_Permisson= '//i[contains(text(), "delete")]'
-    successmessage = 'p[.class="toast-message"]'
-    add_Btn = '//*[@class="mat-focus-indicator mat-raised-button mat-button-base mat-primary"]'
- //Function for Navigating to Veedoc Url
+    add_Btn = '//span[text() = "Add"]'
+    //Function for Navigating to Veedoc Url
 
 
     
 
-    ClickOnrole_tab()
+    clickOnrole_tab()
     {
               action.wait()
         action.ClickElement(this.rolemanagement_tab)
       }
 
-    ClickaddRole_btn(){
+    clickaddRole(){
             action.wait()
             action.ClickElementBy_Xpath(this.addNewRole_btn)
         
             }
-      ClickNewAddedRole(){
+      clickNewAddedRole(){
       action.wait()
       action.ClickElementBy_Xpath(this.rollList)
      }
-    AddRole(roleName)
+    addRole(roleName)
     {
      
       action.SetText(this.roleName_Feilds, roleName)     
     }
 
-    ClickOnSave_btn(){
+    clickOnSave(){
         action.wait()
 
         action.ClickElementBy_Xpath(this.save_btn)
     
         }
-     ClickOnAddPermission_btn(){
+     clickOnAddPermission(){
        action.wait()
        action.ClickElementBy_Xpath(this.addPermission_btn)
       
        }
 
-       CheckOnPermission(){
+       checkOnPermission(){
         action.wait()
         action.ClickElementBy_Xpath(this.checkOnRoll)
        
         }
 
-       ClickOnAddNew_Btn(){
+       clickOnAddNew(){
         action.wait()
         action.ClickElementBy_Xpath(this.add_Btn)
        
         }
 
-       ClickOndelete_btn()
+        clickOndelete()
        {
    
            action.wait()

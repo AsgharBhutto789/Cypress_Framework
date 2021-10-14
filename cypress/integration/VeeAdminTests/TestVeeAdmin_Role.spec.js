@@ -56,12 +56,12 @@ describe('VeeAdmin Application CRUD User Test', function(){
     
         loginpage.clickonHumbergerbtn();
 
-        newRolepage.ClickOnrole_tab();
+        newRolepage.clickOnrole_tab();
         action.wait();
     
    
  
-        // newRolepage.ClickaddRole_btn();
+        // newRolepage.clickaddRole();
         //console.log('Clicked on Add role Button')
       
         
@@ -69,32 +69,35 @@ describe('VeeAdmin Application CRUD User Test', function(){
         //console.log('insert Role Nubmer')
         // action.wait();
 
-        // newRolepage.ClickOnSave_btn();
+        // newRolepage.clickOnSave();
         //console.log('Clicked on save Button')
         // action.wait();         
 })
 it('Add Permission' , function(){
-    newRolepage.ClickNewAddedRoll();
+    
+    
+    newRolepage.clickNewAddedRole();
     console.log('Clicked on last added role')
 
-       newRolepage.ClickOnAddPermission_btn();
+       newRolepage.clickOnAddPermission();
        console.log('Clicked on add permission Button')
         action.wait();
 
-        newRolepage.CheckOnPermission();
+        newRolepage.checkOnPermission();
         console.log('Check on permision checkbox')
         action.wait();
 
-        newRolepage.ClickOnAddNew_Btn()
+        newRolepage.clickOnAddNew()
         console.log('Clicked on add new Button')
 
 
     })
     it('delete Role' , function(){
-        newRolepage.ClickNewAddedRole();
+        newRolepage.clickNewAddedRole();
         console.log('Click on new added role')
 
         action.wait();
-        newRolepage.ClickOndelete_btn();
+        newRolepage.clickOndelete();
         console.log('Clicked on delete Button')        
-    })})  
+    })
+})  
