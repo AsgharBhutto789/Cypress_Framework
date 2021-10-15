@@ -1,23 +1,31 @@
+import { afterEach } from "mocha"
 import {Action_Class} from "../../Actions/Page_Actions"
+
 
 const action= new Action_Class
 
+
+  
 export class VeeAdmin_RolePage{
 
     rolemanagement_tab = 'div[aria-posinset="2"]'
     addNewRole_btn = ' //span[contains(text(), "Add Role")]'
     roleName_Feilds = 'input[data-placeholder= "Role Name"]'
     save_btn ='//span[contains(text(), " Save ")]'
-    rollList = '//li[contains(text(), "1234")]'
+    rollList = '//li[text()="'
+    rolllist1= '"]'
     addPermission_btn = '//span[contains(text(), "Add Permission")]'
-    checkOnRoll = '//*[@class="vm-heading"]//tr[2]//td[3]//span[@class="mat-checkbox-inner-container mat-checkbox-inner-container-no-side-margin"]'
+    checkOnRoll = '//input[@type ="checkbox" and @value ="2"]'
     delete_Permisson= '//i[contains(text(), "delete")]'
     add_Btn = '//span[text() = "Add"]'
+    permissionName ='//td[text() = "View Specialist Schedule"]'
+    GridEmpty = '//*[text() = " No permission added "]'
     //Function for Navigating to Veedoc Url
 
-
-    
-
+  
+  
+ 
+  
     clickOnrole_tab()
     {
               action.wait()
@@ -29,10 +37,15 @@ export class VeeAdmin_RolePage{
             action.ClickElementBy_Xpath(this.addNewRole_btn)
         
             }
-      clickNewAddedRole(){
+      clickNewAddedRole(rollname) {
+        
       action.wait()
-      action.ClickElementBy_Xpath(this.rollList)
+    
+      const roll= this.rollList + rollname + this.rolllist1
+      
+      action.ClickElementBy_Xpath(roll )
      }
+     
     addRole(roleName)
     {
      
@@ -42,8 +55,7 @@ export class VeeAdmin_RolePage{
     clickOnSave(){
         action.wait()
 
-        action.ClickElementBy_Xpath(this.save_btn)
-    
+        action.ClickElementBy_Xpath(this.save_btn)    
         }
      clickOnAddPermission(){
        action.wait()
@@ -53,7 +65,7 @@ export class VeeAdmin_RolePage{
 
        checkOnPermission(){
         action.wait()
-        action.ClickElementBy_Xpath(this.checkOnRoll)
+        action.ForceEnableElementBy_Xpath(this.checkOnRoll)
        
         }
 
@@ -67,6 +79,7 @@ export class VeeAdmin_RolePage{
        {
    
            action.wait()
+           
            action.ClickElementBy_Xpath(this.delete_Permisson)      
            }
 

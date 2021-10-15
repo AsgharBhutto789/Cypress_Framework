@@ -1,10 +1,6 @@
 import { VeeAdmin_LoginPage } from "../../Pages/VeeAdminPages/Page_VeeAdminLogin"
 import {VeeAdmin_AddRoomPage} from "../../Pages/VeeAdminPages/Page_VeeAdminAddRoom"
 import { VeeAdmin_DashboardPage} from "../../Pages/VeeAdminPages/Page_VeeAdminDashboard"
-
-//import{VeeAdmin_AddRoomPage} from "../../Pages/VeeAdminPages/Page_VeeAdminAddRoom"
-
-
 import { VeeAdmin_MenusPage} from "../../Pages/VeeAdminPages/Page_VeeAdminMeus"
 import {Action_Class} from "../../Actions/Page_Actions"
 
@@ -36,7 +32,7 @@ describe('VeeAdmin CRUD FacilityRoom', function(){
      })
     })
 
-    // It blog defines that this is the test case
+    // It blog defines that this is the test case is add room
 it('Add Room' , function(){
 
     loginpage.navigate(this.data.url);

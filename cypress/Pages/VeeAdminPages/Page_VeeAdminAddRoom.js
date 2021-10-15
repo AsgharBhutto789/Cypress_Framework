@@ -4,7 +4,7 @@ const action= new Action_Class
 
 export class VeeAdmin_AddRoomPage{
 
-
+// Following are the Locators for Add roome Page
     roomNo = 'input[data-placeholder= "Room No"]'
 
     roomDesc = 'input[formcontrolname= "description"]'
@@ -31,7 +31,7 @@ export class VeeAdmin_AddRoomPage{
       
       }
 
-      // Verification function to Verify the partnersite State
+      // Verification function to Verify the Room added
 
       verifyRoomname(decs,name)  
 
@@ -49,7 +49,7 @@ export class VeeAdmin_AddRoomPage{
       }
   })
       }
-       
+   // Add new room with room disc function     
 AddroomFacility(roomNo, roomDecs)
 {
  
@@ -60,6 +60,8 @@ AddroomFacility(roomNo, roomDecs)
   action.ClickElementBy_Xpath(this.saveRoom_btn)
   
 }
+   // Search room with search filters     
+
 SearchRoom(Search)
 {
  
