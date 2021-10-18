@@ -179,6 +179,15 @@ export class Action_Class{
        
         }
 
+      //function for Verifying the Text should contains the text
+      ShouldContains_byXpath(locator, text)
+      {
+
+       let elem= locator
+      cy.xpath(elem).should('contains',text)
+     
+      }
+
      //Check Enabled element
      ShouldEnabled(locator)
      {
@@ -213,6 +222,15 @@ export class Action_Class{
 
          let elem= locator
         cy.get(elem).should('be.visible')
+                       
+         }
+
+          //function for Verifying the element should be visible in DOM
+        ShouldVisible_byXpath(locator)
+        {
+
+         let elem= locator
+        cy.xpath(elem).should('be.visible')
                        
          }
 
@@ -255,7 +273,14 @@ export class Action_Class{
                     
       }
 
-
+//function for Verifying the Text contains
+     Contains_byXpath(locator, text)
+     {
+ 
+      let elem= locator
+     cy.xpath(elem).contains(text);
+                    
+      }
 
     //function for Verifying the element should be visible in DOM
     ShouldNotVisible(locator)
@@ -345,4 +370,15 @@ export class Action_Class{
       
   
       }
+
+       //function for getting the Text
+    VerifyUrlChange(value){
+
+     // var elem= locator
+      cy.location().should((loc)=> {
+        expect(loc.hash).to.eq(value)
+      
+  
+      })
+    }
     }

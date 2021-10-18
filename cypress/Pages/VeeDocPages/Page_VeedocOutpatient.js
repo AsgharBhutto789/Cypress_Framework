@@ -6,48 +6,50 @@ const action= new Action_Class
 export class VeeDoc_OutpatientPage{
 
     // Following are the Locators for Outpatient Page
-    todaysAppointment_tab = '#mat-tab-label-10-0'
 
-    searchAppointment_tab = '#mat-tab-label-10-1'
-
-    appointmentHistory_tab = '#mat-tab-content-10-2'
-
-    unassignedNotes_tab = '#mat-tab-content-10-3'
+    //Todays appointment tab
+    todaysAppointment_tab = '//div[contains(text(),"Today")]'
 
     quickButton_btn = '.btn-vm-icon'
 
     refresh_icon = '.icon_vm_refresh'
 
-    endpoints_menu = '.icon_vm_endpoints'
 
-    firstName = '#mat-input-9'
 
-    lastName = '#mat-input-10'
+    // Search Appointment tab
+    searchAppointment_tab = '//div[contains(text(),"Search")]'
 
-    email = '#mat-input-11'
+    chooseStartdate = 'input[data-placeholder="Choose start date"]'
 
-    reason = '#mat-input-12'
+    chooseEnddate = 'input[data-placeholder="Choose end date"]'
 
-    mobileNumber_Countryselection = '//*[@id="ngx-mat-intl-tel-input-1"]/div/button'
+    patientFirstname = 'input[data-placeholder="Patient First Name"]'
 
-    selectcountry = '//*[@id="mat-menu-panel-1"]/div/button[3]'
+    patientLastname = 'input[data-placeholder="Patient Last Name"]'
 
-    cellNumber = '#mat-input-13'
+    reset = '//span[contains(text(),"reset")]'
 
-    create_btn = '//span[contains(text(),"Create")]'
 
-    close_btn = '//span[contains(text(),"Close")]'
+    // Search Appointment tab
+    appointmenthistory_tab = '//div[contains(text(),"History")]'
+
+    last7days = '//span[contains(text(),"7 Days")]'
+
+    last30days = '//span[contains(text(),"30 Days")]'
+
+    last12months = '//span[contains(text(),"12 Months")]'
+
+    search = 'input[placeholder="Search"]'
+
+    //Unassigned notes tab
+    unassignedNotes_tab = '//div[contains(text(),"Notes")]'
+
+
+
 //
 
 
    
-    Endpoint(){
-action.wait('6000')
-    action.ClickElement(this.endpoints_menu)
-    //action.locateby_xpath(this.logoutpage_btn)
-
-    }
-
     clickonLogoutBtn(){
 
     action.wait()    
