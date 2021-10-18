@@ -33,7 +33,7 @@ export class VeeAdmin_AddRoomPage{
 
       // Verification function to Verify the Room added
 
-      verifyRoomname(decs,name)  
+      verifyRoomname(decs,newroom)  
 
       {
           cy.get(this.getRoomDecs).each(($e, index, $list) =>{
@@ -43,17 +43,17 @@ export class VeeAdmin_AddRoomPage{
 
               {
                   cy.get(this.getRoomName).eq(index).then(function(getroom){
-          const facilityname= getroom.text()
-          expect(facilityname).to.equal(name)  
+          const roomname= getroom.text()
+          expect(roomname).to.equal(newroom)  
   })
       }
   })
       }
    // Add new room with room disc function     
-AddroomFacility(roomNo, roomDecs)
+AddroomFacility(newroom, roomDecs)
 {
  
-  action.SetText(this.roomNo, roomNo)
+  action.SetText(this.roomNo, newroom)
 
   action.SetText(this.roomDesc, roomDecs)
   action.wait()

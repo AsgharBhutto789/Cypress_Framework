@@ -9,7 +9,11 @@ const dashboardpage= new VeeAdmin_DashboardPage
 const menupage= new VeeAdmin_MenusPage
 const addroompage = new VeeAdmin_AddRoomPage
 const action= new Action_Class
+
+var UniqueNumber= `${Math.floor(Math.random() * 1000)}`
 /// <reference types="cypress" />
+
+
 
 //Test Scenerio
 describe('VeeAdmin CRUD FacilityRoom', function(){
@@ -28,6 +32,7 @@ describe('VeeAdmin CRUD FacilityRoom', function(){
         cy.fixture('VeeAdmin_AddRoom').then(function(facilityroom_data){
         
         this.facilityroom_data=facilityroom_data
+        
          
      })
     })
@@ -58,22 +63,30 @@ it('Add Room' , function(){
    console.log('Navigated on Room Tab')
     
 
-//    addroompage.clickonAddroom();
-//     console.log('Click on Add Room')
+    addroompage.clickonAddroom();
+    console.log('Click on Add Room')
 
+    //generate random data for room no
+   const newroom = this.facilityroom_data.roomNo + UniqueNumber
+   console.log(newDesc)
+
+  //generate random data for Description
+   const newDesc = this.facilityroom_data.roomDecs + UniqueNumber
+   console.log('Insert room number and room descr' + newroom)
+
+  //Insert Room No and Room Desc
+    addroompage.AddroomFacility(newroom, newDesc)
+    console.log('Insert room number and room descr' + newDesc)
    
-//     addroompage.AddroomFacility(this.facilityroom_data.roomNo, this.facilityroom_data.roomDecs)
-//     console.log('Insert room number and room descr')
-  
-   
-action.wait();
-   // addroompage.SearchRoom(this.facilityroom_data.Search)
-    addroompage.verifyRoomname(this.facilityroom_data.roomDecs, this.facilityroom_data.roomNo)
+    action.wait();
+
+    //Search Room Number
+    addroompage.SearchRoom(newroom)
+    action.wait()
+    //Search Room Number
+    addroompage.verifyRoomname(newDesc, newroom)
 
     console.log('Checking the Value Presence based on craeted facility added city by iterating rows., Verify that the Facility record must be displayed along with Facility Name')
-
-
-
     action.wait()
 
  })
