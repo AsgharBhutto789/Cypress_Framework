@@ -68,7 +68,7 @@ it('Add Room' , function(){
 
     //generate random data for room no
    const newroom = this.facilityroom_data.roomNo + UniqueNumber
-   console.log(newDesc)
+ 
 
   //generate random data for Description
    const newDesc = this.facilityroom_data.roomDecs + UniqueNumber

@@ -61,20 +61,20 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
     
    
  
-        // newRolepage.clickaddRole();
-        // console.log('Clicked on Add role Button')
+        newRolepage.clickaddRole();
+        console.log('Clicked on Add role Button')
       
-        
-        // newRolepage.AddRole(this.AddRoll_data.roleName)
-        // console.log('insert Role Nubmer')
-        // action.wait();
-
         const roll= newRolepage.rollList + RoleName + newRolepage.rolllist1 
         action.ExpectEqual_byXpath(roll, this.AddRoll_data.roleName)
 
-        // newRolepage.clickOnSave();
-        // console.log('Clicked on save Button')
-        // action.wait();         
+        newRolepage.addRole(this.AddRoll_data.roleName)
+        console.log('insert Role Nubmer')
+        action.wait();
+
+        
+        newRolepage.clickOnSave();
+        console.log('Clicked on save Button')
+        action.wait();         
 })
 it('Add Permission' , function(){
    
