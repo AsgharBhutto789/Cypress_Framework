@@ -70,4 +70,13 @@ export class VeeDoc_OutpatientPage{
             
     }
 
+    //   Click on Add Appointment Button
+    searchAppointment(){
+
+        action.wait()    
+        action.ClickElement(this.refresh_icon)
+        action.wait()
+            
+    }
+
 }

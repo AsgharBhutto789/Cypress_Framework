@@ -17,10 +17,17 @@ const action= new Action_Class
 describe('VeeDoc Outpatient Quick Appointment', function(){
 
 beforeEach(function(){
-// Fixture is used for search the files with the specified name within the fixturesFolder 
+    // Fixture is used for search the files with the specified name within the fixturesFolder 
     cy.fixture('VeeDoc_LoginData').as('login')
-   
- 
+           
+         
+      })
+beforeEach(function(){
+// Fixture is used for search the files with the specified name within the fixturesFolder 
+    cy.fixture('VeeMedApplications_Urls').then(function(url){
+    
+        this.url=url
+ })
 })
 beforeEach(function(){
 
@@ -28,7 +35,8 @@ beforeEach(function(){
     
     this.appoint=appoint
      
- })
+  })
+
 })
 // It blog defines that this is the test case
 it('VeeDoc OutPatient Add Appointment' , function(){
@@ -38,7 +46,7 @@ it('VeeDoc OutPatient Add Appointment' , function(){
     var today = new Date();
     var date= today.getDate();
 
-    loginpage.navigate(login.url);
+    loginpage.navigate(this.url.veedoc_url);
     console.log('Navigated to VeeDoc URL')
 
     loginpage.enterEmailPass(login.email, login.pass);

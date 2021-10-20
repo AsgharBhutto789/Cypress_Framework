@@ -19,6 +19,14 @@ beforeEach(function(){
  
 })
 beforeEach(function(){
+    
+    cy.fixture('VeeMedApplications_Urls').then(function(url){
+        
+    this.url=url
+    
+  })
+ })
+beforeEach(function(){
 
     cy.fixture('VeeDoc_ProfileUpdate').then(function(profile_data){
     
@@ -31,7 +39,7 @@ it('VeeDoc Profile Update' , function(){
 
     const login = this.login.Login[2]
 
-    loginpage.navigate(login.url);
+    loginpage.navigate(this.url.veedoc_url);
     console.log('Navigated to VeeDoc URL')
 
     loginpage.enterEmailPass(login.email, login.pass);

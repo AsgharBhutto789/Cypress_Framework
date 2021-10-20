@@ -22,15 +22,22 @@ beforeEach(function(){
 
     cy.fixture('VeeDoc_ChangePassword').as('password')
    
-// })
 })
+
+beforeEach(function(){
+    // Fixture is used for search the files with the specified name within the fixturesFolder 
+    cy.fixture('VeeMedApplications_Urls').then(function(url){
+        
+    this.url=url
+     })
+    })
 // It blog defines that this is the test case
 it('VeeDoc Profile Update' , function(){
 
     const password = this.password.ChangePassword[2]
     const login = this.login.Login[2]
 
-    loginpage.navigate(login.url);
+    loginpage.navigate(this.url.veedoc_url);
     console.log('Navigated to VeeDoc URL')
 
     loginpage.enterEmailPass(login.email, login.pass);

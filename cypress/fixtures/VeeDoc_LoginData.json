@@ -1,18 +1,18 @@
       {
         "Login" : [
             {
-              "url": "https://qa-aws.veemed.com/veedoc/#/login",
+              
               "email": "rahim@veemed.com",
               "pass": "Test@12345"
             },
             {
-              "url": "https://qa-aws.veemed.com/veedoc/#/login",
+              
               "email": "zees@grr.la",
               "pass": "Test@12345"
             },
     
             {
-              "url": "https://qa-aws.veemed.com/veedoc/#/login",
+              
                 "email": "zeeshan.hassan@veemed.com",
                 "pass": "Test@12345"
               }
