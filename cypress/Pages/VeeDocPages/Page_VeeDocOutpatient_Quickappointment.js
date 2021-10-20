@@ -3,7 +3,7 @@ import {Action_Class} from "../../Actions/Page_Actions"
 
 const action= new Action_Class
 
-export class VeeDoc_QuickAppointment{
+export class VeeDoc_QuickAppointmentPage{
 
 
     firstName = 'input[formcontrolname="firstName"]'
@@ -16,7 +16,7 @@ export class VeeDoc_QuickAppointment{
 
     mobileNumber_Countryselection = '.country-selector-code'
 
-    selectcountry = '.flag PK'
+    selectcountry = '//div/button[3]/div[2]'
 
     cellNumber = 'input[type="tel"]'
 
@@ -25,10 +25,18 @@ export class VeeDoc_QuickAppointment{
     close_btn = '//span[contains(text(),"Close")]'
 
 
-    AddQuickAppointment(){
+    AddQuickAppointment(fname, lname, email, number, reason){
         action.wait()
-        action.ClickElement(this.endpoints_menu)
-        //action.locateby_xpath(this.logoutpage_btn)
+        action.SetText(this.firstName, fname)
+        action.SetText(this.lastName, lname)
+        action.SetText(this.email, email)
+        action.ClickElement(this.mobileNumber_Countryselection)
+        action.ClickElementBy_Xpath(this.selectcountry)
+        action.SetText(this.cellNumber, number)
+
+        action.SetText(this.reason, reason)
+        
+        action.ClickElementBy_Xpath(this.create_btn)
     
         }
     

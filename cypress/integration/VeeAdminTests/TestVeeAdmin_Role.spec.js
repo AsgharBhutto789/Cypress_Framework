@@ -62,6 +62,7 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
         newRolepage.role_tab();
         action.wait();
  
+
         newRolepage.addRole();
         console.log('Clicked on Add role Button')
         RoleName = this.AddRoll_data.roleName + UniqueNumber
@@ -73,6 +74,7 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
         
         action.wait();   
         action.Contains_byXpath(rolenum, RoleName)
+
 
 })
 it('Add Permission' , function(){

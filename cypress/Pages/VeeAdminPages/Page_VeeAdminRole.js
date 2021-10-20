@@ -9,11 +9,14 @@ const action= new Action_Class
 export class VeeAdmin_RolePage{
 
     rolemanagement_tab = 'div[aria-posinset="2"]'
+    InsertRole =
     addNewRole_btn = ' //span[contains(text(), "Add Role")]'
     roleName_Feilds = 'input[data-placeholder= "Role Name"]'
+
     save_btn ='//span[contains(text(), " Save ")]'   
     roleList =  '//li[text()=" '
     roleList1=  ' "]'
+
     addPermission_btn = '//span[contains(text(), "Add Permission")]'
     checkOnRoll = '//input[@type ="checkbox" and @value ="2"]'
     delete_Permisson= '//i[contains(text(), "delete")]'
@@ -53,15 +56,18 @@ export class VeeAdmin_RolePage{
 
  //Function for clicking on add permission button  
     addPermission(){
+
        action.wait()
        action.ClickElementBy_Xpath(this.addPermission_btn)
        }
 
  //Function for check on permission check box  
     permission(){
+
         action.wait()
         action.ForceEnableElementBy_Xpath(this.checkOnRoll)
         }
+
 
    //Function for add on permission add button  
     addNewPermission(){
@@ -70,8 +76,8 @@ export class VeeAdmin_RolePage{
         }
 
    //Function for delete Permission  
-    deletePermission()
-       {
+    deletePermission(){
+
         action.wait()
         action.ClickElementBy_Xpath(this.delete_Permisson)      
        }
