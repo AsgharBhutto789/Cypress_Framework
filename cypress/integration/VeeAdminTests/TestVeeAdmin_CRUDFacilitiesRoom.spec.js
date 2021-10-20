@@ -60,14 +60,14 @@ it('Add Room' , function(){
     loginpage.clickonHumbergerbtn();
 
     addroompage.clickonroom_tab();
-   console.log('Navigated on Room Tab')
+    console.log('Navigated on Room Tab')
     
 
     addroompage.clickonAddroom();
     console.log('Click on Add Room')
 
     //generate random data for room no
-   const newroom = this.facilityroom_data.roomNo + UniqueNumber
+    const newroom = this.facilityroom_data.roomNo + UniqueNumber
  
 
   //generate random data for Description
@@ -77,21 +77,18 @@ it('Add Room' , function(){
   //Insert Room No and Room Desc
     addroompage.AddroomFacility(newroom, newDesc)
     console.log('Insert room number and room descr' + newDesc)
-   
-    action.wait();
 
     //Search Room Number
     addroompage.SearchRoom(newroom)
     action.wait()
-    //Search Room Number
+    console.log('Search Room with room number and room description')
+
+    //Verify the room number and room desc are added in the grid
     addroompage.verifyRoomname(newDesc, newroom)
 
-    console.log('Checking the Value Presence based on craeted facility added city by iterating rows., Verify that the Facility record must be displayed along with Facility Name')
+    console.log('Room number and room description are verify successfully')
     action.wait()
-
  })
-
-
 })
 
 
