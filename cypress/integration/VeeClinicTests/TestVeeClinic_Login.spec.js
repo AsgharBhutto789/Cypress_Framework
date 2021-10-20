@@ -15,12 +15,19 @@ describe('VeeClinic Application Login Test', function(){
     this.data=data
     
  })
+})
 
+beforeEach(function(){
+    // Fixture is used for search the files with the specified name within the fixturesFolder 
+    cy.fixture('VeeMedApplications_Urls').then(function(url){
+        
+    this.url=url
+     })
 })
 // It blog defines that this is the test case
     it('VeeClinic Login' , function(){
 
-    loginpage.navigate(this.data.url);
+    loginpage.navigate(this.url.veeclinic_url);
     console.log('Navigated to VeeClinic URL')
 
     loginpage.enterEmailPass(this.data.email, this.data.pass);
