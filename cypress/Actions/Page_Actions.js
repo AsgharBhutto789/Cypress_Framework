@@ -254,8 +254,7 @@ export class Action_Class{
     cy.xpath(elem).contains(tagname, text).should('be.visible')
                    
      }
-         
-
+  
     //function for Verifying the count of rows presence anywhere in table using xpath
     ShouldVerifyCount_ByXpath(locator, tagname, text)
     {
@@ -324,7 +323,17 @@ export class Action_Class{
       })
                          
       }
+    //function for Verifying the Text must be equal to the expected xpath
+    ExpectEqual_byXpath(locator, text)
+    {
 
+     let elem= locator
+      cy.xpath(elem).then((el)=>{
+
+     expect(el.text()).equal(text)
+     })
+                     
+      }
 
     //function for Verifying the element must be visible using expect assertion
     ExpectVisible(locator)

@@ -13,6 +13,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "cypress": "^7.7.0",
     "cypress-plugin-tab": "^1.0.5",
     "cypress-recurse": "^1.8.1",
     "cypress-xpath": "^1.6.2",
@@ -22,7 +23,5 @@
     "mochawesome-report-generator": "^5.2.0",
     "npm-run-all": "^4.1.5"
   },
-  "dependencies": {
-    "cypress": "^7.5.0"
-  }
+  "dependencies": {}
 }
