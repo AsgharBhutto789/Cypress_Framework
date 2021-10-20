@@ -45,17 +45,29 @@ export class VeeDoc_OutpatientPage{
     unassignedNotes_tab = '//div[contains(text(),"Notes")]'
 
 
+    getDatecolumn = 'table[class="table"]>tr td:nth-child(3)'
 
-//
+    getNamecolumn = 'table[class="table"]>tr td:nth-child(4)'
+
+    checkIspresence = 'table[class="table"]'
 
 
-   
-    clickonLogoutBtn(){
+    //   Click on Add Appointment Button
+    quickAppointment(){
 
     action.wait()    
-    action.ClickElement(this.Humberger_btn)
-    action.ClickElement(this.logoutpage_btn)
+    action.ClickElement(this.quickButton_btn)
+    
          
-}
+    }
+
+    //   Click on Add Appointment Button
+    refreshAppointment(){
+
+        action.wait()    
+        action.ClickElement(this.refresh_icon)
+        action.wait()
+            
+    }
 
 }
