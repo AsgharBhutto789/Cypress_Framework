@@ -12,71 +12,72 @@ export class VeeAdmin_RolePage{
     InsertRole =
     addNewRole_btn = ' //span[contains(text(), "Add Role")]'
     roleName_Feilds = 'input[data-placeholder= "Role Name"]'
-    save_btn ='//span[contains(text(), " Save ")]'
-   
-    rollList = '//li[text()="'
-    rolllist1= '"]'
+
+    save_btn ='//span[contains(text(), " Save ")]'   
+    roleList =  '//li[text()=" '
+    roleList1=  ' "]'
+
     addPermission_btn = '//span[contains(text(), "Add Permission")]'
     checkOnRoll = '//input[@type ="checkbox" and @value ="2"]'
     delete_Permisson= '//i[contains(text(), "delete")]'
     add_Btn = '//span[text() = "Add"]'
     permissionName ='//td[text() = "View Specialist Schedule"]'
     GridEmpty = '//*[text() = " No permission added "]'
-    //Function for Navigating to Veedoc Url
-
-  
-  
- 
-  
-    clickOnrole_tab()
+   
+ //Function for Navigating to role tab
+    role_tab()
     {
-              action.wait()
+        action.wait()
         action.ClickElement(this.rolemanagement_tab)
-      }
-
-    clickaddRole(){
-            action.wait()
-            action.ClickElementBy_Xpath(this.addNewRole_btn)
-        
-            }
-      clickNewAddedRole(rollname) {
-        
-      action.wait()
+    }
     
-      const roll= this.rollList + rollname + this.rolllist1
-      
-      action.ClickElementBy_Xpath(roll )
-     }
-     
-    addRole(roleName)
+ //Function for Adding a new role
+    addRole()
     {
-     
-      action.SetText(this.roleName_Feilds, roleName)     
+        action.wait()
+        action.ClickElementBy_Xpath(this.addNewRole_btn)
+        
     }
 
-    clickOnSave(){
-        action.wait()
+ //Function for clicking on added role
+    newAddedRole(RoleName) {
+      action.wait()
+      const role= this.roleList + RoleName + this.roleList1
+      action.ClickElementBy_Xpath(role)
+     }
 
-        action.ClickElementBy_Xpath(this.save_btn)    
-        }
-    clickOnAddPermission(){
+ //Function for inserting role name
+    insertRole(rolenum)
+    {
+      action.SetText(this.roleName_Feilds, rolenum)    
+      action.wait()
+        action.ClickElementBy_Xpath(this.save_btn)  
+    }
+
+ //Function for clicking on add permission button  
+    addPermission(){
+
        action.wait()
        action.ClickElementBy_Xpath(this.addPermission_btn)
-      
        }
 
-    checkOnPermission(){
+ //Function for check on permission check box  
+    permission(){
+
         action.wait()
         action.ForceEnableElementBy_Xpath(this.checkOnRoll)
-       
         }
 
-    clickOnAddNew(){
+
+   //Function for add on permission add button  
+    addNewPermission(){
         action.wait()
         action.ClickElementBy_Xpath(this.add_Btn)
         }
-    clickOndelete()
-       {
+
+   //Function for delete Permission  
+    deletePermission(){
+
         action.wait()
         action.ClickElementBy_Xpath(this.delete_Permisson)      
        }
