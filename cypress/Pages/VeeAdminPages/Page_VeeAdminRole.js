@@ -9,14 +9,11 @@ const action= new Action_Class
 export class VeeAdmin_RolePage{
 
     rolemanagement_tab = 'div[aria-posinset="2"]'
-    InsertRole =
     addNewRole_btn = ' //span[contains(text(), "Add Role")]'
     roleName_Feilds = 'input[data-placeholder= "Role Name"]'
-
     save_btn ='//span[contains(text(), " Save ")]'   
     roleList =  '//li[text()=" '
     roleList1=  ' "]'
-
     addPermission_btn = '//span[contains(text(), "Add Permission")]'
     checkOnRoll = '//input[@type ="checkbox" and @value ="2"]'
     delete_Permisson= '//i[contains(text(), "delete")]'
