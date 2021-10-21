@@ -58,13 +58,14 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
         console.log('Navigated on User Tab')
     
         loginpage.clickonHumbergerbtn();
-    })
-
-    it('Add New group' , function(){
-        
+             
         newusergrouppage.UserGroup_tab();
         console.log('Clicked on user management')
  
+    })
+
+    it('Add New group' , function(){
+   
         newusergrouppage.addGroup();
         console.log('Clicked on Add group Button')
 
@@ -84,20 +85,21 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
 
     it('Add New Mamber' , function(){
         
-        newusergrouppage.addMember();
+        newusergrouppage.addMember()
         console.log('Clicked on Add Member')
-
-
-        groupName = this.Addgroup_data.groupName + UniqueNumber        
-        const groupnum = newusergrouppage.groupList + groupName + newusergrouppage.groupList1
-
-        newusergrouppage.searchMember(this.this.Addgroup_data.groupName);
-        console.log('Insert group name')   
-        
       
-    
-        action.wait();   
-        action.Contains_byXpath(groupnum, groupName)
+        newusergrouppage.searchMember(this.Addgroup_data.memberId)
+        newusergrouppage.searchMember('{enter}')
+        console.log('Insert Member name')   
+        
+        newusergrouppage.selectMember()
+        console.log('select member via search filter and check on check box')   
+
+
+
+        
+
+        //action.Contains_byXpath(groupnum, groupName)
     
     })
 
