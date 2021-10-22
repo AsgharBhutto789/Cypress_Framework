@@ -83,4 +83,36 @@ it('VeeDoc OutPatient Add Appointment' , function(){
     
     })
 
+    it.skip('VeeDoc OutPatient Search Appointment' , function(){
+      const login = this.login.Login[0]
+
+      var today = new Date();
+      var date= today.getDate();
+  
+      loginpage.navigate(this.url.veedoc_url);
+      console.log('Navigated to VeeDoc URL')
+  
+      loginpage.enterEmailPass(login.email, login.pass);
+      console.log('Enter Email, Password to Login VeeDoc')
+  
+      loginpage.clickonLoginBtn();
+      console.log('Clicked on Login Button')
+  
+      //Navigate to Outpatient Menu
+      menu.navigateToTab("Outpatient")
+      
+      var today = new Date();
+      var date= today.getDate();
+  
+      //Quick Appointmnet button
+      outpatient.searchAppointment(date , this.appoint.firstname)
+      console.log('Refresh the Appointment Icon')
+  
+      action.Contains(outpatient.getNamecolumn, this.appoint.firstname)
+    console.log('Check the User Name must be added in the list and displayed inside the table.')
+
+    action.ShouldVisibleInTable(outpatient.checkIspresence, 'td' , this.appoint.lastname)
+    console.log('Check the facility must be created and displayed inside the table.')
+      })  
+
 })

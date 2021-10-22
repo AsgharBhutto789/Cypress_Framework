@@ -8,6 +8,6 @@
     "json": true,
     "charts": true
   },
-  "video": true,
+  "video": false,
   "projectId": "21b65x"
 }

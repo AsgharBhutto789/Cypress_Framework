@@ -21,13 +21,23 @@ export class VeeDoc_OutpatientPage{
 
     chooseStartdate = 'input[data-placeholder="Choose start date"]'
 
+    startdateCalender = '//div[text()=" '
+
+    startdateCalender1 = ' "]'
+
     chooseEnddate = 'input[data-placeholder="Choose end date"]'
+
+    enddateCalender = '//div[text()=" '
+
+    enddateCalender1 = ' "]'
 
     patientFirstname = 'input[data-placeholder="Patient First Name"]'
 
     patientLastname = 'input[data-placeholder="Patient Last Name"]'
 
     reset = '//span[contains(text(),"reset")]'
+
+    
 
 
     // Search Appointment tab
@@ -71,11 +81,21 @@ export class VeeDoc_OutpatientPage{
     }
 
     //   Click on Add Appointment Button
-    searchAppointment(){
 
+    searchAppointment(today, patientname){
+
+        action.ClickElementBy_Xpath(this.searchAppointment_tab)
         action.wait()    
-        action.ClickElement(this.refresh_icon)
+        action.ClickElement(this.chooseStartdate) 
+        action.ClickElementBy_Xpath(this.startdateCalender + today + this.startdateCalender1)
         action.wait()
+        action.ClickElement(this.chooseEnddate)
+        action.ClickElementBy_Xpath(this.enddateCalender + today + this.enddateCalender1)
+
+        action.SetText(this.patientFirstname , patientname)
+
+        action.TabClick(this.patientLastname)
+
             
     }
 
