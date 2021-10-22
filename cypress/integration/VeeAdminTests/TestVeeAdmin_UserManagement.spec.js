@@ -64,24 +64,24 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
  
     })
 
-    it('Add New group' , function(){
+    // it('Add New group' , function(){
    
-        newusergrouppage.addGroup();
-        console.log('Clicked on Add group Button')
+    //     newusergrouppage.addGroup();
+    //     console.log('Clicked on Add group Button')
 
-        groupName = this.Addgroup_data.groupName + UniqueNumber        
-        const groupnum = newusergrouppage.groupList + groupName + newusergrouppage.groupList1
+    //     groupName = this.Addgroup_data.groupName + UniqueNumber        
+    //     const groupnum = newusergrouppage.groupList + groupName + newusergrouppage.groupList1
 
-        newusergrouppage.insertGroup(groupName);
-        console.log('Insert group name')   
+    //     newusergrouppage.insertGroup(groupName);
+    //     console.log('Insert group name')   
         
-        newusergrouppage.supportCheck();
-        console.log('check on Support group checkbox')           
+    //     newusergrouppage.supportCheck();
+    //     console.log('check on Support group checkbox')           
     
-        action.wait();   
-        action.Contains_byXpath(groupnum, groupName)
+    //     action.wait();   
+    //    // action.Contains_byXpath(groupnum, groupName)
     
-    })
+    // })
 
     it('Add New Mamber' , function(){
         
@@ -95,6 +95,16 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
         newusergrouppage.selectMember()
         console.log('select member via search filter and check on check box')   
 
+
+
+
+        newusergrouppage.addMember()
+        console.log('Clicked on Add Member')
+      
+        
+        newusergrouppage.searchMember('{enter}')
+        console.log('Insert Member name')   
+        action.ShouldVisibleInTable_ByXpath(newusergrouppage.AssertWith,"qaguy786@gmail.com")
 
 
         

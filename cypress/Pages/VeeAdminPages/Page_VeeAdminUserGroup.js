@@ -16,6 +16,7 @@ export class VeeAdmin_UserGroup
     addMember_btn = '//span[contains(text(),"Add Members")]'
     searchMemberfilter = '//input[@data-placeholder = "Filter"]'
     selectMember1 = '//td[text() = "qaguy786@gmail.com"]//tr[3]|//mat-checkbox[@id="mat-checkbox-11"]'
+    AssertWith = '//td[contains(text(),"qaguy786@gmail.com")]'
    
 //Function for clicking on user manangement tab
 UserGroup_tab()
