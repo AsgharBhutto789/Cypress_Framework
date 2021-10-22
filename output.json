@@ -1,16 +1,16 @@
 {
   "stats": {
-    "suites": 7,
-    "tests": 16,
-    "passes": 14,
-    "pending": 2,
-    "failures": 0,
-    "start": "2021-09-23T07:22:12.096Z",
-    "end": "2021-09-23T07:40:33.438Z",
-    "duration": 344087,
-    "testsRegistered": 16,
-    "passPercent": 87.5,
-    "pendingPercent": 12.5,
+    "suites": 8,
+    "tests": 15,
+    "passes": 0,
+    "pending": 1,
+    "failures": 14,
+    "start": "2021-10-22T06:59:46.829Z",
+    "end": "2021-10-22T07:02:26.978Z",
+    "duration": 108704,
+    "testsRegistered": 15,
+    "passPercent": 0,
+    "pendingPercent": 6.666666666666667,
     "other": 0,
     "hasOther": false,
     "skipped": 0,
@@ -18,65 +18,7 @@
   },
   "results": [
     {
-      "uuid": "86a272b2-4c7e-4de0-a0a4-ac8c7e013751",
-      "title": "",
-      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
-      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
-      "beforeHooks": [],
-      "afterHooks": [],
-      "tests": [],
-      "suites": [
-        {
-          "uuid": "0eb29d36-0879-47f0-9c23-91685b8e6ff5",
-          "title": "VeeAdmin Create Session",
-          "fullFile": "",
-          "file": "",
-          "beforeHooks": [],
-          "afterHooks": [],
-          "tests": [
-            {
-              "title": "Add Appointment After Login",
-              "fullTitle": "VeeAdmin Create Session Add Appointment After Login",
-              "timedOut": null,
-              "duration": 21817,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
-              "pending": false,
-              "context": null,
-              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\ndashboardpage.newSession();\nsessionpage.selectEndpointAndSpeciality('MyEndpoint');\nsessionpage.createNewSession(this.session_data.firstname, this.session_data.lastname, this.session_data.dob, this.session_data.MRN, this.session_data.requestreason, this.session_data.physicianname, this.session_data.physiciancell);\nconsole.log('Creating New Session Request');\ndashboardpage.verifyEndpointName(this.session_data.MRN, this.session_data.ednpointname);\nconsole.log('Checking the Value Presence based on created MRN by iterating rows., Verify that the Session record must be displayed along with Endpoint Name'); //cy.get('.name').should('have.text', 'Khatri, R')",
-              "err": {},
-              "uuid": "4b9a88ca-ddea-441d-8f40-2301d3531911",
-              "parentUUID": "0eb29d36-0879-47f0-9c23-91685b8e6ff5",
-              "isHook": false,
-              "skipped": false
-            }
-          ],
-          "suites": [],
-          "passes": [
-            "4b9a88ca-ddea-441d-8f40-2301d3531911"
-          ],
-          "failures": [],
-          "pending": [],
-          "skipped": [],
-          "duration": 21817,
-          "root": false,
-          "rootEmpty": false,
-          "_timeout": 2000
-        }
-      ],
-      "passes": [],
-      "failures": [],
-      "pending": [],
-      "skipped": [],
-      "duration": 0,
-      "root": true,
-      "rootEmpty": true,
-      "_timeout": 2000
-    },
-    {
-      "uuid": "f2d1cb7e-e3c5-466f-a824-39c6dc5b5909",
+      "uuid": "0664b720-57c8-4dfa-a2f8-169097d20b93",
       "title": "",
       "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilities.spec.js",
       "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilities.spec.js",
@@ -85,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+          "uuid": "1c5ff57b-c4f5-43cd-b0b5-ae78170a4bda",
           "title": "VeeAdmin CRUD Facility",
           "fullFile": "",
           "file": "",
@@ -96,17 +38,21 @@
               "title": "Add Facility",
               "fullTitle": "VeeAdmin CRUD Facility Add Facility",
               "timedOut": null,
-              "duration": 43198,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 8686,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"facility\");\nconsole.log('Navigated on Facility Tab');\nloginpage.clickonHumbergerbtn();\nfacilitiespage.clickonAddFacilityBtn();\nconsole.log('Click on AddFacility Button');\naddfacilitiespage.AddFacility(this.facility_data.name, this.facility_data.address, this.facility_data.physiciancell, this.facility_data.zipcode, this.facility_data.state, this.facility_data.Tableausite, this.facility_data.partnersite, this.facility_data.Speciality, this.facility_data.city);\nconsole.log('Adding Facility');\naction.ShouldVisibleInTable(facilitiespage.checkIspresence, 'td', this.facility_data.city);\nconsole.log('Check the facility must be created and displayed inside the table.');\nfacilitiespage.verifyFacilityName(this.facility_data.city, this.facility_data.name);\nconsole.log('Checking the Value Presence based on craeted facility added city by iterating rows., Verify that the Facility record must be displayed along with Facility Name');\naction.wait();",
-              "err": {},
-              "uuid": "d46dfe74-e50a-44ed-bcac-63bf5462cd58",
-              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilities.spec.js:153:8)\n    at VeeAdmin_LoginPage.clickonHumbergerbtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilities.spec.js:725:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilities.spec.js:869:15)",
+                "diff": null
+              },
+              "uuid": "3ab9d42e-37b2-4c94-9438-1d9e34edbda0",
+              "parentUUID": "1c5ff57b-c4f5-43cd-b0b5-ae78170a4bda",
               "isHook": false,
               "skipped": false
             },
@@ -114,17 +60,21 @@
               "title": "Edit Facility",
               "fullTitle": "VeeAdmin CRUD Facility Edit Facility",
               "timedOut": null,
-              "duration": 7960,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 4407,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "facilitiespage.clickonEditFacilityBtn(this.facility_data.city);\nconsole.log('Click on Edit Facility');\naddfacilitiespage.UpdateFacility(this.facility_data.newfacility);\nconsole.log('Updating Partnersite');\nfacilitiespage.verifyUpdatedFacilityName(this.facility_data.city, this.facility_data.newfacility);\nconsole.log('Verify that the Facility Name must be Updated');\naction.wait();",
-              "err": {},
-              "uuid": "27b6c101-bd9d-4d07-8995-84f8e5563416",
-              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table ng-star-inserted\"]>tbody>tr td:nth-child(3)`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table ng-star-inserted\"]>tbody>tr td:nth-child(3)`, but never found it.\n    at VeeAdmin_FacilitiesPage.clickonEditFacilityBtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilities.spec.js:628:8)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilities.spec.js:886:20)",
+                "diff": null
+              },
+              "uuid": "204370e2-c4c7-4a96-bbe4-537ba5433031",
+              "parentUUID": "1c5ff57b-c4f5-43cd-b0b5-ae78170a4bda",
               "isHook": false,
               "skipped": false
             },
@@ -132,31 +82,35 @@
               "title": "Delete Facility",
               "fullTitle": "VeeAdmin CRUD Facility Delete Facility",
               "timedOut": null,
-              "duration": 711,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 4403,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "facilitiespage.clickonRemoveFacilityBtn(this.facility_data.city);\nconsole.log('Click on Remove Facility Button');\naction.ClickElementBy_Xpath(facilitiespage.dialog_Deleteoption);\nconsole.log('Deleted Facility');\naction.ShouldNotVisible(facilitiespage.verifyFacility);\nconsole.log('Verify that the created facility must be Deleted');",
-              "err": {},
-              "uuid": "c498299b-42d1-41a7-b920-e5748df7df1e",
-              "parentUUID": "2e37b3be-4908-4f3e-bbde-8e5faaf3696d",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table ng-star-inserted\"]>tbody>tr td:nth-child(3)`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table ng-star-inserted\"]>tbody>tr td:nth-child(3)`, but never found it.\n    at VeeAdmin_FacilitiesPage.clickonRemoveFacilityBtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilities.spec.js:641:8)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilities.spec.js:895:20)",
+                "diff": null
+              },
+              "uuid": "ec521543-8d9f-4e4f-bd10-3631e8bc0da1",
+              "parentUUID": "1c5ff57b-c4f5-43cd-b0b5-ae78170a4bda",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
-          "passes": [
-            "d46dfe74-e50a-44ed-bcac-63bf5462cd58",
-            "27b6c101-bd9d-4d07-8995-84f8e5563416",
-            "c498299b-42d1-41a7-b920-e5748df7df1e"
+          "passes": [],
+          "failures": [
+            "3ab9d42e-37b2-4c94-9438-1d9e34edbda0",
+            "204370e2-c4c7-4a96-bbe4-537ba5433031",
+            "ec521543-8d9f-4e4f-bd10-3631e8bc0da1"
           ],
-          "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 51869,
+          "duration": 17496,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
@@ -172,7 +126,69 @@
       "_timeout": 2000
     },
     {
-      "uuid": "8901d92d-a7c6-450d-b012-b628d780fcd6",
+      "uuid": "892ee592-34fd-4aa8-a3e6-05f3c0ad4f39",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilitiesRoom.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDFacilitiesRoom.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "fc5bc911-f6d0-470c-9c72-2738eeca854b",
+          "title": "VeeAdmin CRUD FacilityRoom",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Room",
+              "fullTitle": "VeeAdmin CRUD FacilityRoom Add Room",
+              "timedOut": null,
+              "duration": 10455,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"facility\");\nconsole.log('Navigated on Facility Tab');\nloginpage.clickonHumbergerbtn();\naddroompage.clickonroom_tab();\nconsole.log('Navigated on Room Tab');\naddroompage.clickonAddroom();\nconsole.log('Click on Add Room'); //generate random data for room no\nconst newroom = this.facilityroom_data.roomNo + UniqueNumber; //generate random data for Description\nconst newDesc = this.facilityroom_data.roomDecs + UniqueNumber;\nconsole.log('Insert room number and room descr' + newroom); //Insert Room No and Room Desc\naddroompage.AddroomFacility(newroom, newDesc);\nconsole.log('Insert room number and room descr' + newDesc);\naction.wait(); //Search Room Number\naddroompage.SearchRoom(newroom);\naction.wait(); //Search Room Number\naddroompage.verifyRoomname(newDesc, newroom);\nconsole.log('Checking the Value Presence based on craeted facility added city by iterating rows., Verify that the Facility record must be displayed along with Facility Name');\naction.wait();",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilitiesRoom.spec.js:153:8)\n    at VeeAdmin_LoginPage.clickonHumbergerbtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilitiesRoom.spec.js:602:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDFacilitiesRoom.spec.js:744:15)",
+                "diff": null
+              },
+              "uuid": "146034d7-b180-4f9b-b3c9-8d84091be0c4",
+              "parentUUID": "fc5bc911-f6d0-470c-9c72-2738eeca854b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "146034d7-b180-4f9b-b3c9-8d84091be0c4"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 10455,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "ad2166aa-09e7-4ace-bcef-e26232d75698",
       "title": "",
       "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDPartnersite.spec.js",
       "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CRUDPartnersite.spec.js",
@@ -181,7 +197,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+          "uuid": "8ed79c1e-298f-4d08-8257-c48a19b5bc5c",
           "title": "VeeAdmin CRUD Partnersite",
           "fullFile": "",
           "file": "",
@@ -192,17 +208,21 @@
               "title": "Add Partnersite",
               "fullTitle": "VeeAdmin CRUD Partnersite Add Partnersite",
               "timedOut": null,
-              "duration": 36406,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 10821,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"partnersite\");\nconsole.log('Navigated on Partnersite Tab');\nloginpage.clickonHumbergerbtn();\npartnersitepage.clickonAddPartnersiteBtn();\nconsole.log('Click on AddPartnersite Button');\naddPartnersitepage.AddNewPartnersite(this.partnersite_data.name, this.partnersite_data.description, this.partnersite_data.physiciancell, this.partnersite_data.address, this.partnersite_data.zipcode);\nconsole.log('Adding New Partnersite');\naction.ShouldVisibleInTable(partnersitepage.checkIspresence, 'td', this.partnersite_data.name);\nconsole.log('Check the partnersite must be created and displayed inside the table.');\npartnersitepage.verifyPartnersiteState(this.partnersite_data.description, this.partnersite_data.state);\nconsole.log('Checking the Value Presence based on created description by iterating rows., Verify that the Partnersite record must be displayed along with State');\naction.wait();",
-              "err": {},
-              "uuid": "eb549c29-d97a-45c2-ad3a-323fb3026a7b",
-              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDPartnersite.spec.js:153:8)\n    at VeeAdmin_LoginPage.clickonHumbergerbtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDPartnersite.spec.js:596:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDPartnersite.spec.js:854:15)",
+                "diff": null
+              },
+              "uuid": "7ae6e562-2124-41c1-9bfa-0546854876a9",
+              "parentUUID": "8ed79c1e-298f-4d08-8257-c48a19b5bc5c",
               "isHook": false,
               "skipped": false
             },
@@ -210,17 +230,21 @@
               "title": "Edit Partnersite",
               "fullTitle": "VeeAdmin CRUD Partnersite Edit Partnersite",
               "timedOut": null,
-              "duration": 8957,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 4469,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "partnersitepage.clickonEditPartnersiteBtn(this.partnersite_data.description);\nconsole.log('Click on Edit Partnersite');\naddPartnersitepage.UpdatePartnersite(this.partnersite_data.newpartnersite, this.partnersite_data.cityname);\nconsole.log('Updating Partnersite');\npartnersitepage.verifyPartnersiteCity(this.partnersite_data.description, this.partnersite_data.cityname);\nconsole.log('Verify that the Description and City Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
-              "err": {},
-              "uuid": "3e43706a-59d4-4b80-8a65-6399239c19ff",
-              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table\"]>tbody>tr td:nth-child(2)`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table\"]>tbody>tr td:nth-child(2)`, but never found it.\n    at VeeAdmin_PartnerSitesPage.clickonEditPartnersiteBtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDPartnersite.spec.js:784:8)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDPartnersite.spec.js:871:21)",
+                "diff": null
+              },
+              "uuid": "b051ca60-eb8c-4893-a65d-aab24ab79566",
+              "parentUUID": "8ed79c1e-298f-4d08-8257-c48a19b5bc5c",
               "isHook": false,
               "skipped": false
             },
@@ -228,31 +252,35 @@
               "title": "Delete Partnersite",
               "fullTitle": "VeeAdmin CRUD Partnersite Delete Partnersite",
               "timedOut": null,
-              "duration": 787,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 4853,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "partnersitepage.clickonRemovePartnersiteBtn(this.partnersite_data.description);\nconsole.log('Click on Delete Partnersite Button');\naction.ClickElementBy_Xpath(partnersitepage.dialog_Deleteoption);\nconsole.log('Deleting Partnersite');\naction.ShouldNotVisible(partnersitepage.verifyPartnersiteName);\nconsole.log('Verify that the created partnersite must be Deleted');",
-              "err": {},
-              "uuid": "1939dea0-df42-4d75-b06f-f1f9602cde22",
-              "parentUUID": "6af3471e-89d3-4a1d-ab44-aa194aa2fc31",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table\"]>tbody>tr td:nth-child(2)`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table\"]>tbody>tr td:nth-child(2)`, but never found it.\n    at VeeAdmin_PartnerSitesPage.clickonRemovePartnersiteBtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDPartnersite.spec.js:771:8)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CRUDPartnersite.spec.js:881:21)",
+                "diff": null
+              },
+              "uuid": "4a724f9a-3244-400b-a29e-edcb9dde931c",
+              "parentUUID": "8ed79c1e-298f-4d08-8257-c48a19b5bc5c",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
-          "passes": [
-            "eb549c29-d97a-45c2-ad3a-323fb3026a7b",
-            "3e43706a-59d4-4b80-8a65-6399239c19ff",
-            "1939dea0-df42-4d75-b06f-f1f9602cde22"
+          "passes": [],
+          "failures": [
+            "7ae6e562-2124-41c1-9bfa-0546854876a9",
+            "b051ca60-eb8c-4893-a65d-aab24ab79566",
+            "4a724f9a-3244-400b-a29e-edcb9dde931c"
           ],
-          "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 46150,
+          "duration": 20143,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
@@ -268,7 +296,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "47e79290-9831-4d40-b46d-d2d4be448e85",
+      "uuid": "8361c5e2-508d-4477-a4de-2b8a376ecb2a",
       "title": "",
       "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_Login.spec.js",
       "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_Login.spec.js",
@@ -277,7 +305,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "797b0d5c-3795-4991-be33-279038697dff",
+          "uuid": "4f818ffe-27da-49fc-9865-1bea65a43b87",
           "title": "VeeAdmin Application Login Test",
           "fullFile": "",
           "file": "",
@@ -288,29 +316,33 @@
               "title": "VeeAdmin Login",
               "fullTitle": "VeeAdmin Application Login Test VeeAdmin Login",
               "timedOut": null,
-              "duration": 17893,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 11530,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nloginpage.clickonLogoutBtn();\nconsole.log('Clicked on Logout Button');",
-              "err": {},
-              "uuid": "7323ea01-5b51-49d0-9d95-2e7d569ff2a6",
-              "parentUUID": "797b0d5c-3795-4991-be33-279038697dff",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Login.spec.js:153:8)\n    at VeeAdmin_LoginPage.clickonHumbergerbtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Login.spec.js:523:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Login.spec.js:579:15)",
+                "diff": null
+              },
+              "uuid": "dad7a7bb-a78f-417f-90f4-9b29287fb7e7",
+              "parentUUID": "4f818ffe-27da-49fc-9865-1bea65a43b87",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
-          "passes": [
-            "7323ea01-5b51-49d0-9d95-2e7d569ff2a6"
+          "passes": [],
+          "failures": [
+            "dad7a7bb-a78f-417f-90f4-9b29287fb7e7"
           ],
-          "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 17893,
+          "duration": 11530,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
@@ -326,7 +358,50 @@
       "_timeout": 2000
     },
     {
-      "uuid": "63fca604-3280-4a68-ae26-518b1e321828",
+      "uuid": "4e8fd438-9513-4d93-8e91-e464ccbbad75",
+      "title": "",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_Role.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_Role.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [
+        {
+          "title": "An uncaught error was detected outside of a test",
+          "fullTitle": "An uncaught error was detected outside of a test",
+          "timedOut": null,
+          "duration": 299,
+          "state": "failed",
+          "speed": null,
+          "pass": false,
+          "fail": true,
+          "pending": false,
+          "context": null,
+          "code": "throw err;",
+          "err": {
+            "message": "ReferenceError: The following error originated from your test code, not from Cypress.\n\n  > addNewRole_btn is not defined\n\nWhen Cypress detects uncaught errors originating from your test code it will automatically fail the current test.\n\nCypress could not associate this error to any specific test.\n\nWe dynamically generated a new test to display this failure.",
+            "estack": "ReferenceError: The following error originated from your test code, not from Cypress.\n\n  > addNewRole_btn is not defined\n\nWhen Cypress detects uncaught errors originating from your test code it will automatically fail the current test.\n\nCypress could not associate this error to any specific test.\n\nWe dynamically generated a new test to display this failure.\n    at new VeeAdmin_RolePage (http://localhost:49972/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Role.spec.js:7832:70)\n    at Object../cypress/integration/VeeAdminTests/TestVeeAdmin_Role.spec.js (http://localhost:49972/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Role.spec.js:7919:21)\n    at __webpack_require__ (http://localhost:49972/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Role.spec.js:20:30)\n    at Object.0 (http://localhost:49972/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Role.spec.js:20791:18)\n    at __webpack_require__ (http://localhost:49972/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Role.spec.js:20:30)\n    at eval (http://localhost:49972/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Role.spec.js:84:18)\n    at eval (http://localhost:49972/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Role.spec.js:87:10)\n    at eval (<anonymous>)",
+            "diff": null
+          },
+          "uuid": "18d94ebf-1d05-4dfc-8ee3-f2aa5f3a419d",
+          "parentUUID": "4e8fd438-9513-4d93-8e91-e464ccbbad75",
+          "isHook": false,
+          "skipped": false
+        }
+      ],
+      "suites": [],
+      "passes": [],
+      "failures": [
+        "18d94ebf-1d05-4dfc-8ee3-f2aa5f3a419d"
+      ],
+      "pending": [],
+      "skipped": [],
+      "duration": 299,
+      "root": true,
+      "rootEmpty": false,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "61663803-36b5-4012-8c03-9416e46b94fb",
       "title": "",
       "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_Specialists.spec.js",
       "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_Specialists.spec.js",
@@ -335,7 +410,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "7bd47ad4-bd65-4d2a-9564-5971853cb63b",
+          "uuid": "ff076591-5e74-418e-9081-3094d1ade4fa",
           "title": "VeeAdmin Specialists Searching and Pagination",
           "fullFile": "",
           "file": "",
@@ -346,17 +421,21 @@
               "title": "Search Cardionlogy Specialist",
               "fullTitle": "VeeAdmin Specialists Searching and Pagination Search Cardionlogy Specialist",
               "timedOut": null,
-              "duration": 43840,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 12573,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"speciality\");\nconsole.log('Navigated on Specialities Tab');\nloginpage.clickonHumbergerbtn();\nspecialistspage.searchSpecialist(this.specialists_data.partnersite, this.specialists_data.facility, this.specialists_data.speciality, this.specialists_data.searchname);\nconsole.log('Search the Cardiology Specialist');\naction.ShouldVisibleInTable_ByXpath(specialistspage.checkIspresence, 'td', this.specialists_data.searchname);\nconsole.log('Verify the Searched Specialist must be filtered and displayed and Search name must be matches with the created one.');\naction.ShouldVisibleInTable_ByXpath(specialistspage.checkIspresence, 'td', this.specialists_data.speciality);\nconsole.log('Verify the Searched Specialist must be filtered and displayed and Search specailist type must be matches with the created one.'); // action.wait()",
-              "err": {},
-              "uuid": "bb5db583-90fe-4da3-9281-4b193d203363",
-              "parentUUID": "7bd47ad4-bd65-4d2a-9564-5971853cb63b",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Specialists.spec.js:153:8)\n    at VeeAdmin_LoginPage.clickonHumbergerbtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Specialists.spec.js:523:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Specialists.spec.js:786:15)",
+                "diff": null
+              },
+              "uuid": "d2a67278-c68e-4fc4-a3b6-99afb292f5ad",
+              "parentUUID": "ff076591-5e74-418e-9081-3094d1ade4fa",
               "isHook": false,
               "skipped": false
             },
@@ -364,30 +443,34 @@
               "title": "Pagination, Item Per Page Option and Its Verification",
               "fullTitle": "VeeAdmin Specialists Searching and Pagination Pagination, Item Per Page Option and Its Verification",
               "timedOut": null,
-              "duration": 26719,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 4385,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "specialistspage.selectAllPartnersite();\nconsole.log('Selecting the All Partnersite option');\nspecialistspage.clickNextpage();\nconsole.log('Clicking on Next Pagination button');\naction.Contains(specialistspage.paginator, \" 6 – 10 \");\nconsole.log('Paginator Label text contains Expexted label text on the bases of Item per page selection');\naction.ShouldEnabled(specialistspage.nextPage);\nconsole.log('Next Page Button must be enabled and ready for more click operations');\naction.wait();\nspecialistspage.clickPreviouspage();\nconsole.log('Clicking on Previous Pagination button');\naction.Contains(specialistspage.paginator, \" 1 – 5 \");\nconsole.log('Paginator Label text contains Expexted label text on the bases of Item per page selection');\naction.ShouldDisabled(specialistspage.previousPage);\nconsole.log('Previous Page Button must be disabled');\naction.wait();\nspecialistspage.itemPerpage();\nconsole.log('Selecting the 25 Item Per page option');\naction.ShouldVerifyCount_ByXpath(specialistspage.checkIspresence, 'mat-expansion-panel', 25);\nconsole.log('Verify the item per page Specialist rows count must be matches with the selected Item Option \"25\" '); // recurse(\n//    ()=> cy.get('button[aria-label=\"Next page\"]'),\n//     ($next)=> $next.hasClass('disabled'),{\n//         post(){\n//             cy.get('button[aria-label=\"Next page\"]').click()\n//             cy.wait(5000)\n//         }\n//     }\n// ) \n// cy.get('button[aria-label=\"Next page\"]')\n// .invoke('attr', 'disabled')\n// .then(disabled =>{\n//     disabled ? cy.log('buttonIsDiabled') : cy.get('button[aria-label=\"Next page\"]').click()\n// })",
-              "err": {},
-              "uuid": "ecb9f41d-e041-4051-a99f-41e69d309b85",
-              "parentUUID": "7bd47ad4-bd65-4d2a-9564-5971853cb63b",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `mat-select[placeholder=\"Partner Sites\"]`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `mat-select[placeholder=\"Partner Sites\"]`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Specialists.spec.js:153:8)\n    at VeeAdmin_SpecialistsPage.selectAllPartnersite (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Specialists.spec.js:677:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Specialists.spec.js:801:21)",
+                "diff": null
+              },
+              "uuid": "d7e18d91-2d51-4a79-b283-8df0ec824e62",
+              "parentUUID": "ff076591-5e74-418e-9081-3094d1ade4fa",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
-          "passes": [
-            "bb5db583-90fe-4da3-9281-4b193d203363",
-            "ecb9f41d-e041-4051-a99f-41e69d309b85"
+          "passes": [],
+          "failures": [
+            "d2a67278-c68e-4fc4-a3b6-99afb292f5ad",
+            "d7e18d91-2d51-4a79-b283-8df0ec824e62"
           ],
-          "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 70559,
+          "duration": 16958,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
@@ -403,7 +486,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "46f7c61a-1613-4ea9-98a7-74482c20958d",
+      "uuid": "1dc36ab5-face-4da0-8841-d7ea26617fc2",
       "title": "",
       "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
       "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
@@ -412,7 +495,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+          "uuid": "fe1d399f-c6fe-43ed-a1f3-7d6683174753",
           "title": "VeeAdmin Application CRUD User Test",
           "fullFile": "",
           "file": "",
@@ -423,17 +506,21 @@
               "title": "Add New User",
               "fullTitle": "VeeAdmin Application CRUD User Test Add New User",
               "timedOut": null,
-              "duration": 67815,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 8361,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"user\");\nconsole.log('Navigated on User Tab');\nloginpage.clickonHumbergerbtn();\nuserpage.addUser();\nnewuserpage.AddNewUser(this.user_data.email, this.user_data.phone, this.user_data.firstname, this.user_data.lastname, this.user_data.zip, this.user_data.employer, this.user_data.credentials, this.user_data.title, this.user_data.State, this.user_data.usertype);\nnewuserpage.AddadditionalUserInfo(this.user_data.dea, this.user_data.npi, this.user_data.pgroup, this.user_data.State, this.user_data.licensednumber);\nuserpage.searchAdduser(this.user_data.firstname);\naction.wait();\nuserpage.verifyAddedUserName(this.user_data.email, this.user_data.firstname);",
-              "err": {},
-              "uuid": "d79bcd72-76d1-4595-8515-ce834fa8ab33",
-              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_User.spec.js:153:8)\n    at VeeAdmin_LoginPage.clickonHumbergerbtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_User.spec.js:652:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_User.spec.js:899:15)",
+                "diff": null
+              },
+              "uuid": "53ed1a6b-2cb3-4b4a-aca0-979af52aad18",
+              "parentUUID": "fe1d399f-c6fe-43ed-a1f3-7d6683174753",
               "isHook": false,
               "skipped": false
             },
@@ -450,8 +537,8 @@
               "context": null,
               "code": "",
               "err": {},
-              "uuid": "d91d7aa8-af14-41b3-93ff-85f86258d6c3",
-              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "uuid": "3d33ca54-0738-4142-9bef-5ade38e3bd9c",
+              "parentUUID": "fe1d399f-c6fe-43ed-a1f3-7d6683174753",
               "isHook": false,
               "skipped": false
             },
@@ -459,32 +546,36 @@
               "title": "Edit User",
               "fullTitle": "VeeAdmin Application CRUD User Test Edit User",
               "timedOut": null,
-              "duration": 14341,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 4482,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "userpage.clickonEditUserBtn(this.user_data.email);\nconsole.log('Click on Edit User');\nnewuserpage.UpdateUser(this.user_data.newemployer);\nconsole.log('Updating User');\nuserpage.verifyUpdatedEmployee(this.user_data.email, this.user_data.newemployer);\nconsole.log('Verify that the Employee Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
-              "err": {},
-              "uuid": "9efd9f8b-3045-45bc-a0ca-b67427a7e9ba",
-              "parentUUID": "7b5333c9-a3d6-4254-8cb8-8899c3ddb142",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table\"]>tbody>tr td:nth-child(3)`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `table[class=\"table soc-table\"]>tbody>tr td:nth-child(3)`, but never found it.\n    at VeeAdmin_UserPage.clickonEditUserBtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_User.spec.js:815:8)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_User.spec.js:931:14)",
+                "diff": null
+              },
+              "uuid": "d0c5ed38-0d60-4d08-943c-044cfa523ccd",
+              "parentUUID": "fe1d399f-c6fe-43ed-a1f3-7d6683174753",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
-          "passes": [
-            "d79bcd72-76d1-4595-8515-ce834fa8ab33",
-            "9efd9f8b-3045-45bc-a0ca-b67427a7e9ba"
+          "passes": [],
+          "failures": [
+            "53ed1a6b-2cb3-4b4a-aca0-979af52aad18",
+            "d0c5ed38-0d60-4d08-943c-044cfa523ccd"
           ],
-          "failures": [],
           "pending": [
-            "d91d7aa8-af14-41b3-93ff-85f86258d6c3"
+            "3d33ca54-0738-4142-9bef-5ade38e3bd9c"
           ],
           "skipped": [],
-          "duration": 82156,
+          "duration": 12843,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
@@ -500,88 +591,53 @@
       "_timeout": 2000
     },
     {
-      "uuid": "0b4e0ebf-9950-497f-8582-16a846e484ed",
+      "uuid": "7fb2d215-67cb-440d-950a-4b60d280d036",
       "title": "",
-      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
-      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_User.spec.js",
+      "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
+      "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_CreateSession.spec.js",
       "beforeHooks": [],
       "afterHooks": [],
       "tests": [],
       "suites": [
         {
-          "uuid": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
-          "title": "VeeAdmin Application CRUD User Test",
+          "uuid": "de073e76-b5c8-4f71-b2c7-a615bfbefe89",
+          "title": "VeeAdmin Create Session",
           "fullFile": "",
           "file": "",
           "beforeHooks": [],
           "afterHooks": [],
           "tests": [
             {
-              "title": "Add New User",
-              "fullTitle": "VeeAdmin Application CRUD User Test Add New User",
+              "title": "Add Appointment After Login",
+              "fullTitle": "VeeAdmin Create Session Add Appointment After Login",
               "timedOut": null,
-              "duration": 43850,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
-              "pending": false,
-              "context": null,
-              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nmenupage.navigateToTab(\"user\");\nconsole.log('Navigated on User Tab');\nloginpage.clickonHumbergerbtn();\nuserpage.addUser();\nnewuserpage.AddNewUser(this.user_data.email, this.user_data.phone, this.user_data.firstname, this.user_data.lastname, this.user_data.zip, this.user_data.employer, this.user_data.credentials, this.user_data.title, this.user_data.State, this.user_data.usertype);\nnewuserpage.AddadditionalUserInfo(this.user_data.dea, this.user_data.npi, this.user_data.pgroup, this.user_data.State, this.user_data.licensednumber);\nuserpage.searchAdduser(this.user_data.firstname);\naction.wait();\nuserpage.verifyAddedUserName(this.user_data.email, this.user_data.firstname);",
-              "err": {},
-              "uuid": "851cd246-3dc1-4ef7-bc11-c5ebcbe16c57",
-              "parentUUID": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
-              "isHook": false,
-              "skipped": false
-            },
-            {
-              "title": "Search and Verify added User",
-              "fullTitle": "VeeAdmin Application CRUD User Test Search and Verify added User",
-              "timedOut": null,
-              "duration": 0,
-              "state": "pending",
+              "duration": 18980,
+              "state": "failed",
               "speed": null,
               "pass": false,
-              "fail": false,
-              "pending": true,
-              "context": null,
-              "code": "",
-              "err": {},
-              "uuid": "fd0d96bd-5bf5-4eda-99f9-9e14a398fb39",
-              "parentUUID": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
-              "isHook": false,
-              "skipped": false
-            },
-            {
-              "title": "Edit User",
-              "fullTitle": "VeeAdmin Application CRUD User Test Edit User",
-              "timedOut": null,
-              "duration": 9793,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "fail": true,
               "pending": false,
               "context": null,
-              "code": "userpage.clickonEditUserBtn(this.user_data.email);\nconsole.log('Click on Edit User');\nnewuserpage.UpdateUser(this.user_data.newemployer);\nconsole.log('Updating User');\nuserpage.verifyUpdatedEmployee(this.user_data.email, this.user_data.newemployer);\nconsole.log('Verify that the Employee Name must be Updated'); // action.shouldHave(partnersitepage.getPartnersiteName, this.partnersite_data.newpartnersite);\naction.wait();",
-              "err": {},
-              "uuid": "278d09c7-d194-494e-a540-35d81177fb16",
-              "parentUUID": "9a765591-0d9d-477d-aef5-3cd7c7a7d384",
+              "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\ndashboardpage.newSession();\nsessionpage.selectEndpointAndSpeciality('MyEndpoint');\nsessionpage.createNewSession(this.session_data.firstname, this.session_data.lastname, this.session_data.dob, this.session_data.MRN, this.session_data.requestreason, this.session_data.physicianname, this.session_data.physiciancell);\nconsole.log('Creating New Session Request');\ndashboardpage.verifyEndpointName(this.session_data.MRN, this.session_data.ednpointname);\nconsole.log('Checking the Value Presence based on created MRN by iterating rows., Verify that the Session record must be displayed along with Endpoint Name'); //cy.get('.name').should('have.text', 'Khatri, R')",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.btn-vm-icon > span`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.btn-vm-icon > span`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CreateSession.spec.js:153:8)\n    at VeeAdmin_DashboardPage.newSession (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CreateSession.spec.js:527:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_CreateSession.spec.js:666:19)",
+                "diff": null
+              },
+              "uuid": "4fa0c787-8320-4e9a-8871-b72151f0a322",
+              "parentUUID": "de073e76-b5c8-4f71-b2c7-a615bfbefe89",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
-          "passes": [
-            "851cd246-3dc1-4ef7-bc11-c5ebcbe16c57",
-            "278d09c7-d194-494e-a540-35d81177fb16"
+          "passes": [],
+          "failures": [
+            "4fa0c787-8320-4e9a-8871-b72151f0a322"
           ],
-          "failures": [],
-          "pending": [
-            "fd0d96bd-5bf5-4eda-99f9-9e14a398fb39"
-          ],
+          "pending": [],
           "skipped": [],
-          "duration": 53643,
+          "duration": 18980,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

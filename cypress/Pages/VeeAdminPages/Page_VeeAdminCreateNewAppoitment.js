@@ -65,6 +65,7 @@ export class CreateNewSession_Page{
         action.SetText(this.physicianCell, pCell)
 
         action.ClickElementBy_Xpath(this.submit_btn)
+        action.wait()
    
     }
 

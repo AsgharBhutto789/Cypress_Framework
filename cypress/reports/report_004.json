@@ -2,14 +2,14 @@
   "stats": {
     "suites": 1,
     "tests": 1,
-    "passes": 1,
+    "passes": 0,
     "pending": 0,
-    "failures": 0,
-    "start": "2021-09-23T07:36:07.868Z",
-    "end": "2021-09-23T07:36:29.639Z",
-    "duration": 21771,
+    "failures": 1,
+    "start": "2021-10-22T07:01:24.606Z",
+    "end": "2021-10-22T07:01:38.712Z",
+    "duration": 14106,
     "testsRegistered": 1,
-    "passPercent": 100,
+    "passPercent": 0,
     "pendingPercent": 0,
     "other": 0,
     "hasOther": false,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "47e79290-9831-4d40-b46d-d2d4be448e85",
+      "uuid": "8361c5e2-508d-4477-a4de-2b8a376ecb2a",
       "title": "",
       "fullFile": "cypress/integration/VeeAdminTests/TestVeeAdmin_Login.spec.js",
       "file": "cypress/integration/VeeAdminTests/TestVeeAdmin_Login.spec.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "797b0d5c-3795-4991-be33-279038697dff",
+          "uuid": "4f818ffe-27da-49fc-9865-1bea65a43b87",
           "title": "VeeAdmin Application Login Test",
           "fullFile": "",
           "file": "",
@@ -38,29 +38,33 @@
               "title": "VeeAdmin Login",
               "fullTitle": "VeeAdmin Application Login Test VeeAdmin Login",
               "timedOut": null,
-              "duration": 17893,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 11530,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "loginpage.navigate(this.data.url);\nconsole.log('Navigated to VeeAdmin URL');\nloginpage.enterEmailPass(this.data.email, this.data.pass);\nconsole.log('Enter Email, Password to Login VeeAdmin');\nloginpage.clickonLoginBtn();\nconsole.log('Clicked on Login Button');\nloginpage.clickonHumbergerbtn();\naction.ShouldHave(loginpage.getname, \"Khatri, R\");\nconsole.log('User must be logged in with the Specified User, User name must be displayed');\nloginpage.clickonLogoutBtn();\nconsole.log('Clicked on Logout Button');",
-              "err": {},
-              "uuid": "7323ea01-5b51-49d0-9d95-2e7d569ff2a6",
-              "parentUUID": "797b0d5c-3795-4991-be33-279038697dff",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.navbar-toggler`, but never found it.\n    at Action_Class.ClickElement (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Login.spec.js:153:8)\n    at VeeAdmin_LoginPage.clickonHumbergerbtn (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Login.spec.js:523:12)\n    at Context.eval (https://qa-aws.veemed.com/__cypress/tests?p=cypress\\integration\\VeeAdminTests\\TestVeeAdmin_Login.spec.js:579:15)",
+                "diff": null
+              },
+              "uuid": "dad7a7bb-a78f-417f-90f4-9b29287fb7e7",
+              "parentUUID": "4f818ffe-27da-49fc-9865-1bea65a43b87",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
-          "passes": [
-            "7323ea01-5b51-49d0-9d95-2e7d569ff2a6"
+          "passes": [],
+          "failures": [
+            "dad7a7bb-a78f-417f-90f4-9b29287fb7e7"
           ],
-          "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 17893,
+          "duration": 11530,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
