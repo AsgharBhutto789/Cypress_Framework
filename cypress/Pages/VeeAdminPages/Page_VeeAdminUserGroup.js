@@ -15,7 +15,7 @@ export class VeeAdmin_UserGroup
     supportGroup_checkbox = '//input[@id="mat-checkbox-1-input"]'
     addMember_btn = '//span[contains(text(),"Add Members")]'
     searchMemberfilter = '//input[@data-placeholder = "Filter"]'
-    selectMember1 = '//td[text() = "qaguy786@gmail.com"]//tr[3]|//mat-checkbox[@id="mat-checkbox-11"]'
+    checkOnMember = '//input[@class="mat-checkbox-input cdk-visually-hidden"]'
     AssertWith = '//td[contains(text(),"qaguy786@gmail.com")]'
    
 //Function for clicking on user manangement tab
@@ -38,7 +38,7 @@ insertGroup(groupnum)
    
     action.SetText(this.groupName_Feilds, groupnum)
     action.wait()
-   // action.ClickElementBy_Xpath(this.save_btn)
+    action.ClickElementBy_Xpath(this.save_btn)
 
 }
 
@@ -52,9 +52,9 @@ supportCheck()
 }
 
  //Function for clicking on added added
- newAddedgroup(groupName1)
+ newAddedgroup(groupName)
   {
-    const group = this.groupList + groupName1 + this.groupList1
+    const group = this.groupList + groupName + this.groupList1
     action.ClickElementBy_Xpath(group)
     action.wait()
    }
@@ -78,7 +78,7 @@ searchMember(memberId)
 selectMember()
 {
     
-    action.ClickElementBy_Xpath(this.selectMember1)
+    action.ForceEnableElementBy_Xpath(this.checkOnMember)
     action.wait()
     action.ClickElementBy_Xpath(this.save_btn)
     action.wait()
