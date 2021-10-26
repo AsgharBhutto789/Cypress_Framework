@@ -57,12 +57,13 @@ describe('VeeAdmin Application pending Specialist Test', function(){
         loginpage.clickonHumbergerbtn();
              
         newpendingspecialistpage.goToPendingSpecialist();
-        console.log('Clicked on user management')
+        console.log('Clicked on user pending speacialist')
  
     })
     it('Search pending specialist' , function(){
 
         newpendingspecialistpage.searchName(this.AddPendingSpecialist_data.firstnameSearch)
+        console.log('Insert pending speacialist name')
 
 })
 })
