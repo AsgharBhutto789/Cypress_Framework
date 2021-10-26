@@ -84,7 +84,7 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
     
     })
 
-    it('Add New Mamber' , function(){
+    it('Add New Member' , function(){
         
         newusergrouppage.newAddedgroup(groupName)
         console.log('Clicked on lastest added role')
