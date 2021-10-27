@@ -1,3 +1,5 @@
+
+
 export class Action_Class{
 
     
@@ -82,7 +84,26 @@ export class Action_Class{
       cy.get(elem).select(value);
 
       }
+//function for dropdown click
+SelectDropDownValueWithXpath(locator, value){
 
+  var elem= locator
+  cy.xpath(elem).click(),cy.xpath(value).click()
+  }
+
+     //function for clearing the text field
+     ClearText(locator){
+
+      var elem= locator
+      cy.get(elem).clear();
+      
+      }
+//function for dropdown click
+SelectmultipleForceDropDownValueWithXpath(locator, value){
+
+  var elem= locator
+  cy.xpath(elem).click({ multiple: true, force: true }),cy.xpath(value).click({ multiple: true, force: true })
+  }
 
      //function for clearing the text field
      ClearText(locator){
