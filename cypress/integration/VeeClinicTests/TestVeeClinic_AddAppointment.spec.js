@@ -60,11 +60,8 @@ beforeEach(function(){
         newVeeClinic_AddAppointmentpage.newAppointmentSchedule()
         console.log('Fill add new appointment Form')
 
-        newVeeClinic_AddAppointmentpage.patientInformation(this.patient_data.MRN_number,this.patient_data.LastName,this.patient_data.FirstName,this.patient_data.DOBset,this.patient_data.MNum,this.patient_data.Email,this.patient_data.Reason)
+        newVeeClinic_AddAppointmentpage.patientInformation(this.patient_data.MRN_number,this.patient_data.LastName,this.patient_data.FirstName,this.patient_data.MNum,this.patient_data.Email,this.patient_data.Reason)
         console.log('Fill patient Information')
-
-
-
     })
 
 })

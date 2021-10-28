@@ -22,11 +22,13 @@ export class VeeClinic_AddAppointment
     lastName_field = '//input[@formcontrolname= "lastName"]'
     firstName_field = '//input[@formcontrolname= "firstName"]'
     dob_field = '//input[@formcontrolname= "dob"]'
+    dobDate_feild = '//div[contains(text(),"27")]'
     email_field = '//input[@formcontrolname= "email"]'
     mobileCCode_field = '//span[@class="country-selector-flag flag US"]'
     selectCCode_field ='//*[@class = "label-wrapper" and contains(text(), "Pakistan")]'
     insertNumber_field = '//input[@type= "tel"]'
     reason_field = '//input[@formcontrolname= "reason"]'
+    save = '//span[contains(text(), "Save")]'
 
 
     // navigate(url){
@@ -62,7 +64,7 @@ export class VeeClinic_AddAppointment
     action.ClickElementBy_Xpath(this.next)
     action.wait()
 }
-patientInformation(MRN_number,LastName,FirstName,DOBset,MNum,Email,Reason)
+patientInformation(MRN_number,LastName,FirstName,MNum,Email,Reason)
 {
 action.SetTextBy_Xpath(this.MRN_field, MRN_number)
 action.wait()
@@ -72,17 +74,18 @@ action.SetTextBy_Xpath(this.lastName_field, LastName)
 action.wait()
 action.SetTextBy_Xpath(this.firstName_field, FirstName)
 action.wait()
-// action.ForceEnableElementBy_Xpath(this.dob_field, DOBset)
-// action.wait()
+action.SelectDropDownValueWithXpath(this.dob_field,this.dobDate_feild)
+action.wait()
 action.SelectmultipleForceDropDownValueWithXpath(this.mobileCCode_field, this.selectCCode_field)
-
 action.wait()
 action.SetTextBy_Xpath(this.insertNumber_field, MNum)
 action.wait()
 action.SetTextBy_Xpath(this.email_field, Email)
 action.wait()
 action.SetTextBy_Xpath(this.reason_field, Reason)
-
+action.wait()
+action.ClickElementBy_Xpath(this.save)
+action.wait()
 }
     
 
