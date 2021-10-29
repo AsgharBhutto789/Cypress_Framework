@@ -48,7 +48,7 @@ export class VeeClinic_AddAppointment
       action.wait()
 
     }
-
+ // function for Schedule 
     newAppointmentSchedule()
     {
     action.SelectDropDownValueWithXpath(this.sPartnerSite, this.hospital)
@@ -64,6 +64,7 @@ export class VeeClinic_AddAppointment
     action.ClickElementBy_Xpath(this.next)
     action.wait()
 }
+// function for Patient Information 
 patientInformation(MRN_number,LastName,FirstName,MNum,Email,Reason)
 {
 action.SetTextBy_Xpath(this.MRN_field, MRN_number)
