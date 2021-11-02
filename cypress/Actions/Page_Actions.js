@@ -163,11 +163,11 @@ SelectmultipleForceDropDownValueWithXpath(locator, value){
 
 
     //function for Locate the element with Xpath and click on it
-     locateby_xpath(locator){
+     locateby_xpath(locator, FilePath){
 
           //  cy.xpath().click   
             var elem= locator
-            cy.xpath(elem).click();
+            cy.xpath(elem).type(FilePath);
          }
 
 
@@ -180,7 +180,12 @@ SelectmultipleForceDropDownValueWithXpath(locator, value){
       cy.xpath(elem).click();
    }
 
+   AttachFile(locator){
 
+    //  cy.xpath().click   
+      var elem= locator
+      cy.xpath(elem).click();
+   }
 
     //function for Locate the element with Xpath and reduce duplication and click on it
     ClickLastElement(locator){

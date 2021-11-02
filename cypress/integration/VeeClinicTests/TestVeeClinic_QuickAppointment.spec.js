@@ -68,16 +68,20 @@ beforeEach(function(){
     lastname2 =  this.quick_data.LastName + rand(10)
 
     newVeeClinic_QuickAppointment.insertFormDetails(firstname2,lastname2,this.quick_data.MNum,this.quick_data.Email,this.quick_data.Reason)
-    console.log('filling information in all feilds')
-    })
-// create quick appointment
-it('Delete Appointment' , function(){
-   var mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
+    console.log('filling information in all feilds and bumit')
 
-newVeeClinic_QuickAppointment.deletequickpatient(mix)
-console.log('delete added new quick patient')
+    const filePath = 'group visits.txt'
 
+    var mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
+    newVeeClinic_QuickAppointment.uploadquickpatient(mix,filePath)
+      
+      })
+//create quick appointment
+// it('Delete Appointment' , function(){
+//    var mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
 
-})
+// newVeeClinic_QuickAppointment.deletequickpatient(mix)
+// console.log('delete added new quick patient')
+// })
 
 })

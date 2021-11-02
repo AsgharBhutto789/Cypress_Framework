@@ -1,0 +1,12 @@
+Tap on Group visit - User should be redirected to the today's appointment screen
+Tap on Group visit - Today's appointment should be viewable from this screen
+Tap on Group visit - All created group lists are appear on the screen
+Tap on Group visit - user can get access link by swipe left and tap on link icon of the created group.
+Tap on Group visit-user can edit the the group by swipe left and tap on edit icon.
+Tap on Group visit- user can delete the group by swipe left and click on delete icon.
+Tap on Group visit- When user delete the group, patient should recive the updated via email.
+edit Group visit - by default "Done" button shows grey and disable untill user update any field.
+edit Group visit - After update the group appointment, patient should recive the updated via email.
+Tap on "+" sign to create new group - User can not select post appointment time with same date.
+Tap on "+" sign to create new group - User can select post appointment time with multiple future dates.
+Tap on "+" sign to create new group - Start date and End date should be same as appointment days.
