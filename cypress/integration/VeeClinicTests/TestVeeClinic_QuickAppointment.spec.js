@@ -10,7 +10,7 @@ function rand(length, current) {
   }
 var firstname2 
 var  lastname2
-
+var mix
 const action= new Action_Class
 
 /// <reference types="cypress" />
@@ -69,19 +69,23 @@ beforeEach(function(){
 
     newVeeClinic_QuickAppointment.insertFormDetails(firstname2,lastname2,this.quick_data.MNum,this.quick_data.Email,this.quick_data.Reason)
     console.log('filling information in all feilds and bumit')
+    
+     const fileName  = 'veeone.png';
+    
+      mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
+ 
+     newVeeClinic_QuickAppointment.uploadquickpatient(mix,fileName);
 
-    const filePath = 'group visits.txt'
-
-    var mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
-    newVeeClinic_QuickAppointment.uploadquickpatient(mix,filePath)
-      
+      action.wait()
       })
-//create quick appointment
-// it('Delete Appointment' , function(){
-//    var mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
 
-// newVeeClinic_QuickAppointment.deletequickpatient(mix)
-// console.log('delete added new quick patient')
-// })
+
+//create quick appointment
+it('Delete Appointment' , function(){
+   var mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
+
+newVeeClinic_QuickAppointment.deletequickpatient(mix)
+console.log('delete added new quick patient')
+})
 
 })

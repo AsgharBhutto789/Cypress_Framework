@@ -180,11 +180,12 @@ SelectmultipleForceDropDownValueWithXpath(locator, value){
       cy.xpath(elem).click();
    }
 
-   AttachFile(locator){
+   AttachFile(locator,fileName){
 
     //  cy.xpath().click   
       var elem= locator
-      cy.xpath(elem).click();
+      cy.xpath(elem).attachFile(fileName);
+      //, {Type: 'input'}).trigger('file', {force: true},{encoding: 'utf-8'}
    }
 
     //function for Locate the element with Xpath and reduce duplication and click on it
