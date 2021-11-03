@@ -27,9 +27,11 @@ export class VeeClinic_QuickAppointment
     confirm_delete ='//span[contains(text(),"Yes")]'
     uploadpatientList =  '//td[text()=" '
     uploadpatientList1=  ' "]//following::button[2]//span//input[@type="file"]'
-   //following::button[2]//span//input[@type='file']
-//following::button[2]//input
-// function for quick Appointment  
+    viewDocumentList =  '//td[text()=" '
+    viewDocumentList1=  ' "]//following::button[3]'
+
+    
+
     quickAppointment()
     {
         action.ClickElementBy_Xpath(this.quickAppointment_btn)
@@ -71,7 +73,7 @@ export class VeeClinic_QuickAppointment
       const patient = this.deletepatientList + firstname2+ this.deletepatientList1
       action.ClickElementBy_Xpath(patient)
       action.wait()
-     // action.ClickElementBy_Xpath(this.confirm_delete)
+     action.ClickElementBy_Xpath(this.confirm_delete)
      }
      newSpace()
     {
@@ -84,5 +86,10 @@ export class VeeClinic_QuickAppointment
         action.AttachFile(patient,fileName) 
         action.wait()
         }
-
+        viewDocument(firstname2)
+        {
+            const patient = this.viewDocumentList + firstname2+ this.viewDocumentList1
+            action.ClickElementBy_Xpath(patient) 
+            action.wait()
+            }
 }

@@ -68,24 +68,31 @@ beforeEach(function(){
     lastname2 =  this.quick_data.LastName + rand(10)
 
     newVeeClinic_QuickAppointment.insertFormDetails(firstname2,lastname2,this.quick_data.MNum,this.quick_data.Email,this.quick_data.Reason)
-    console.log('filling information in all feilds and bumit')
+    console.log('filling information in all feilds and Submit')
     
      const fileName  = 'veeone.png';
-    
-      mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
- 
+     mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
      newVeeClinic_QuickAppointment.uploadquickpatient(mix,fileName);
+     console.log('Uploaded Document to added patient')
+     action.wait()
 
-      action.wait()
+     newVeeClinic_QuickAppointment.viewDocument(mix);
+     console.log('click on View button of  added patient')
+
+
+
+
+
+
+
+
       })
 
 
 //create quick appointment
-it('Delete Appointment' , function(){
-   var mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
-
-newVeeClinic_QuickAppointment.deletequickpatient(mix)
-console.log('delete added new quick patient')
-})
+// it('Delete Appointment' , function(){  
+// newVeeClinic_QuickAppointment.deletequickpatient(mix)
+// console.log('delete added new quick patient')
+// })
 
 })
