@@ -4,16 +4,16 @@ const action= new Action_Class
 
 export class VeeClinic_AddAppointment
 {
-    addAppointment_btn = '//span[contains(text(), " Add Appointment ")]'
-    newAppointment_btn = '//span[contains(text(), "New")]'
+    addAppointment_btn = '//span[text()=" Add Appointment "]'
+    newAppointment_btn = '//span[text()=" New "]'
     sPartnerSite = '//mat-select[@role = "combobox" and contains(@placeholder, "Select Partner Site")] '
-    hospital = '//span[contains(text(),"AAH Hospital")]'
+    hospital = '//span[text()=" AAH Hospital"]'
     selectFacility = '//*[contains(@placeholder, "Select Facility")]'
-    facilityName = '//span[contains(text()," AA Facility")]'
+    facilityName = '//span[text()=" AA Facility"]'
     selectSpecialty = '//*[contains(@placeholder, "Select Specialty")]'
-    specialtyName = '//span[contains(text(),"Behavioral Health/Psychiatry")]'
+    specialtyName = '//span[text()=" Behavioral Health/Psychiatry"]'
     selectSpecialist = '//*[contains(@placeholder, "Select Specialist")]'
-    specialtistyName = '//span[contains(text(),"QA guy")]'
+    specialtistyName = '//span[text()="Asghar Bhutto"]'
     availableTimeSlot = '//*[contains(@placeholder, "Please Select One")]'
     selectOneTimeSlot = '//span[contains(text(),"10:30 PM - 11:00 PM")]'
     next = '//span[contains(text(), " Next")]'

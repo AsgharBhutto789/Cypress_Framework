@@ -4,41 +4,48 @@ const action= new Action_Class
 
 export class VeeClinic_QuickAppointment
 {
-    quickAppointment_btn = '//*[contains(text(), "Quick Appointment ")]'
-    clickPartnerSite_DD = '//span[contains(text(), "Select Partner Site")]'
-    sHospital   = '//span[contains(text(), " AAH Hospital ")]'
-    clickFacility_dd = '//span[contains(text(), "Select Facility")]'
-    sFacility = '//span[contains(text(), " AA Facility")]'
-    clickSpeciality_DD = '//span[contains(text(), "Select Specialty ")]'
-    sSpeciality = '//span[contains(text(), " Behavioral Health/Psychiatry ")]'
-    clickSpecialist_DD = '//span[contains(text(), "Select Specialist *")]'
-    sSpecialist = '//span[contains(text(), " Asghar Bhutto ")]'
+    quickAppointment_btn = '//button[text()=" Quick Appointment "]'
+    clickPartnerSite_DD = '//span[text()="Select Partner Site"]'
+    sHospital   = '//span[text()=" AAH Hospital "]'
+    clickFacility_dd = '//span[text()="Select Facility"]'
+    sFacility = '//span[text()=" AA Facility"]'
+    clickSpeciality_DD = '//span[text()="Select Specialty *"]'
+    sSpeciality = '//span[text()=" Behavioral Health/Psychiatry "]'
+    clickSpecialist_DD = '//span[text()="Select Specialist *"]'
+    sSpecialist = '//span[text()=" Asghar Bhutto "]'
     click_ccode = '//span[@class= "country-selector-flag flag US"]'
     sccode = '//div[@class= "flag PK"]'
     firstName_feild = '//input[@formcontrolname= "firstName"]'
     lastName_feild = '//input[@formcontrolname= "lastName"]'
     phoneNum_feild = '//input[@type= "tel"]'
-    Email_feild = '//input[@formcontrolname= "email"]'   
+    Email_feild = ' //input[@formcontrolname= "email"]'   
     reason_feild = '//textarea[@formcontrolname= "reason"]'
-    create_btn = '//span[contains(text(), " Create ")]'
+    create_btn = '//span[text()=" Create "]'
     deletepatientList =  '//td[text()=" '
     spacing = ' '
     deletepatientList1=  ' "]//following::button[1]'
-    confirm_delete ='//span[contains(text(),"Yes")]'
+    confirm_delete ='//span[text()=" Yes "]'
     uploadpatientList =  '//td[text()=" '
-    uploadpatientList1=  ' "]//following::button[2]//span//input[@type="file"]'
+    uploadpatientList1=  ' "]//following::button[2]//input[@type="file"]'
     viewDocumentList =  '//td[text()=" '
     viewDocumentList1=  ' "]//following::button[3]'
+    viewUploadDocument = '//span[text()=" View "]'
+    closeViewpop = '//span[text()="X"]'
+    deletedocument = '//span[text()=" Delete "]'
+    confirm_delete1 ='//span[text()="Yes"]'
+    homeClick = '//i[@class= "icon_vm_refresh"]'
 
+
+    
     
 
     quickAppointment()
     {
-        action.ClickElementBy_Xpath(this.quickAppointment_btn)
-        action.wait()
-      }
+    action.ClickElementBy_Xpath(this.quickAppointment_btn)
+    action.wait()
+    }
 
-
+//Function for Adding values only in drop-Down
     quickAppointmentSchedule()
     {
     action.SelectmultipleForceDropDownValueWithXpath(this.clickPartnerSite_DD, this.sHospital)
@@ -52,44 +59,61 @@ export class VeeClinic_QuickAppointment
     action.SelectmultipleForceDropDownValueWithXpath(this.click_ccode, this.sccode)
     action.wait()
     }
-// function for quick Appointment  
+// function for create quick Appointment  
     insertFormDetails(FirstName,LastName,MNum,Email,Reason)
     {
-        action.SetTextBy_Xpath(this.firstName_feild,FirstName)
-        action.wait()
-        action.SetTextBy_Xpath(this.lastName_feild,LastName)
-        action.wait()
-        action.SetTextBy_Xpath(this.phoneNum_feild,MNum)
-        action.wait()
-        action.SetTextBy_Xpath(this.Email_feild,Email)
-        action.wait()
-        action.SetTextBy_Xpath(this.reason_feild,Reason)
-        action.wait()
-        action.ClickElementBy_Xpath(this.create_btn)
-        action.wait()
+    action.SetTextBy_Xpath(this.firstName_feild,FirstName)
+    action.wait()
+    action.SetTextBy_Xpath(this.lastName_feild,LastName)
+    action.wait()
+    action.SetTextBy_Xpath(this.phoneNum_feild,MNum)
+    action.wait()
+    action.SetTextBy_Xpath(this.Email_feild,Email)
+    action.wait()
+    action.SetTextBy_Xpath(this.reason_feild,Reason)
+    action.wait()
+    action.ClickElementBy_Xpath(this.create_btn)
+    action.wait()
     }
+    //Function for delete quick appointment 
     deletequickpatient(firstname2)
     {
-      const patient = this.deletepatientList + firstname2+ this.deletepatientList1
-      action.ClickElementBy_Xpath(patient)
-      action.wait()
-     action.ClickElementBy_Xpath(this.confirm_delete)
+    const patient = this.deletepatientList + firstname2+ this.deletepatientList1
+    action.ForceEnableElementBy_Xpath(patient)
+    action.wait()
+    action.ClickElementBy_Xpath(this.confirm_delete)
      }
+     //Function for adding space in Xpath 
      newSpace()
     {
         this.spacing
     }
-
+    //Function for click on upload Document
     uploadquickpatient(firstname2,fileName)
     {
         const patient = this.uploadpatientList + firstname2+ this.uploadpatientList1
         action.AttachFile(patient,fileName) 
         action.wait()
-        }
-        viewDocument(firstname2)
-        {
-            const patient = this.viewDocumentList + firstname2+ this.viewDocumentList1
-            action.ClickElementBy_Xpath(patient) 
-            action.wait()
-            }
+    }
+
+    //Function for click on View Button 
+    viewDocument(firstname2)
+    {
+        const patient = this.viewDocumentList + firstname2+ this.viewDocumentList1
+        action.ClickElementBy_Xpath(patient) 
+        action.wait()
+    }
+    viewUploadedDocument()
+    {
+    action.ClickElementBy_Xpath(this.viewUploadDocument)
+    action.wait()
+    action.ClickElementBy_Xpath(this.closeViewpop)
+    action.wait()
+    action.ClickElementBy_Xpath(this.deletedocument)
+    action.wait()
+    action.ClickElementBy_Xpath(this.confirm_delete1)
+    action.wait()
+    action.ForceEnableElementBy_Xpath(this.homeClick)
+    action.wait()
+    }
 }

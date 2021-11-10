@@ -4,14 +4,14 @@ import {VeeClinic_QuickAppointment} from "../../Pages/VeeClinicPages/Page_VeeCli
 const loginpage = new VeeClinic_LoginPage()
 const newVeeClinic_QuickAppointment = new VeeClinic_QuickAppointment()
 
-function rand(length, current) {
+    function rand(length, current) {
     current = current ? current : '';
     return length ? rand(--length, "ABCDEFGHIJKLMNOPQRSTUVWXTZabcdefghiklmnopqrstuvwxyz".charAt(Math.floor(Math.random() * 99)) + current) : current;
-  }
-var firstname2 
-var  lastname2
-var mix
-const action= new Action_Class
+    }
+    var firstname2 
+    var  lastname2
+    var mix
+    const action= new Action_Class
 
 /// <reference types="cypress" />
 //Test Scenerio
@@ -55,7 +55,8 @@ beforeEach(function(){
     action.ShouldHave(loginpage.getname, "Khatri, R")
     console.log('User must be logged in with the Specified User, User name must be displayed')
     })
-// create quick appointment
+
+    // create quick appointment
     it('Quick Appointment' , function(){
 
     newVeeClinic_QuickAppointment.quickAppointment()
@@ -69,30 +70,28 @@ beforeEach(function(){
 
     newVeeClinic_QuickAppointment.insertFormDetails(firstname2,lastname2,this.quick_data.MNum,this.quick_data.Email,this.quick_data.Reason)
     console.log('filling information in all feilds and Submit')
-    
-     const fileName  = 'veeone.png';
-     mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
-     newVeeClinic_QuickAppointment.uploadquickpatient(mix,fileName);
-     console.log('Uploaded Document to added patient')
-     action.wait()
 
-     newVeeClinic_QuickAppointment.viewDocument(mix);
-     console.log('click on View button of  added patient')
+    const fileName  = 'veeone.png';
+    mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
+    newVeeClinic_QuickAppointment.uploadquickpatient(mix,fileName);
+    console.log('Uploaded Document to added patient')
+    action.wait()
 
+    newVeeClinic_QuickAppointment.viewDocument(mix);
+    console.log('click on View button of  added patient')
 
+    newVeeClinic_QuickAppointment.viewUploadedDocument()
+    console.log('View upload document ')
 
+  
 
-
-
-
-
-      })
+})
 
 
 //create quick appointment
-// it('Delete Appointment' , function(){  
-// newVeeClinic_QuickAppointment.deletequickpatient(mix)
-// console.log('delete added new quick patient')
-// })
+it('Delete Appointment' , function(){  
+newVeeClinic_QuickAppointment.deletequickpatient(mix)
+console.log('delete added new quick patient')
+})
 
 })
