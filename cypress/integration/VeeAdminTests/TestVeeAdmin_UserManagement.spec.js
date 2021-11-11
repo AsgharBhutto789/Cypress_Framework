@@ -1,0 +1,95 @@
+import { VeeAdmin_LoginPage } from "../../Pages/VeeAdminPages/Page_VeeAdminLogin"
+import { VeeAdmin_DashboardPage} from "../../Pages/VeeAdminPages/Page_VeeAdminDashboard"
+import {Action_Class} from "../../Actions/Page_Actions"
+import {VeeAdmin_UserGroup} from "../../Pages/VeeAdminPages/Page_VeeAdminUserGroup"
+import { VeeAdmin_MenusPage} from "../../Pages/VeeAdminPages/Page_VeeAdminMeus"
+const loginpage= new VeeAdmin_LoginPage
+const dashboardpage= new VeeAdmin_DashboardPage
+const newusergrouppage = new VeeAdmin_UserGroup
+const menupage= new VeeAdmin_MenusPage
+const action= new Action_Class
+var UniqueNumber= `${Math.floor(Math.random() * 1000)}`
+
+
+var groupName
+var groupnum
+/// <reference types="cypress" />
+
+//Test Scenerio
+describe('VeeAdmin Application User Group Test', function(){
+
+    //part of before hook
+    beforeEach(function(){
+    
+        // Fixture is used for search the files with the specified name within the fixturesFolder 
+        cy.fixture('VeeAdmin_LoginData').then(function(data){
+        
+         this.data=data
+        }) 
+        })
+    
+    beforeEach(function(){
+    
+          cy.fixture('VeeAdmin_UserGroup').then(function(Addgroup_data){
+            
+            this.Addgroup_data=Addgroup_data
+             
+         })
+        })
+        
+    // It blog defines that this is the test case
+
+    it('Add New group' , function(){
+        loginpage.navigate(this.data.url);
+        console.log('Navigated to VeeAdmin URL')
+    
+        loginpage.enterEmailPass(this.data.email, this.data.pass);
+        console.log('Enter Email, Password to Login VeeAdmin')
+    
+        loginpage.clickonLoginBtn();
+        console.log('Clicked on Login Button')
+    
+        loginpage.clickonHumbergerbtn();
+    
+        action.ShouldHave(loginpage.getname, "Khatri, R")
+        console.log('User must be logged in with the Specified User, User name must be displayed')
+    
+        menupage.navigateToTab("user");
+        console.log('Navigated on User Tab')
+    
+        loginpage.clickonHumbergerbtn();
+             
+        newusergrouppage.UserGroup_tab();
+        console.log('Clicked on user management')
+       
+        groupName = this.Addgroup_data.groupName + UniqueNumber        
+        groupnum = newusergrouppage.groupList + groupName + newusergrouppage.groupList1
+
+        newusergrouppage.addGroup(groupName);
+        console.log('Insert group name')   
+     
+        action.wait();   
+       action.Contains_byXpath(groupnum, groupName)
+    
+    })
+
+    it('Add New Member' , function(){
+        
+        newusergrouppage.newAddedgroup(groupName)
+        console.log('Clicked on lastest added role')
+
+        newusergrouppage.addMember()
+        console.log('Clicked on Add Member')
+      
+        newusergrouppage.searchMember(this.Addgroup_data.memberId)
+        newusergrouppage.searchMember('{enter}')
+        console.log('Insert Member name')   
+        
+        newusergrouppage.selectMember()
+        console.log('select member via search filter and check on check box')   
+
+       action.ShouldVisibleInTable_ByXpath(newusergrouppage.AssertWith,this.Addgroup_data.memberId)
+       console.log('Verify that member added successfully with associated usergroup')  
+})
+
+})
