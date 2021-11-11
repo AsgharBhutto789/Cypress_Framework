@@ -6,7 +6,7 @@ export class VeeClinic_AddAppointment
 {
     addAppointment_btn = '//span[text()=" Add Appointment "]'
     newAppointment_btn = '//span[text()=" New "]'
-    sPartnerSite = '//mat-select[@role = "combobox" and contains(@placeholder, "Select Partner Site")] '
+    selectPartnerSite = '//mat-select[@role = "combobox" and contains(@placeholder, "Select Partner Site")] '
     hospital = '//span[text()=" AAH Hospital"]'
     selectFacility = '//*[contains(@placeholder, "Select Facility")]'
     facilityName = '//span[text()=" AA Facility"]'
@@ -17,17 +17,17 @@ export class VeeClinic_AddAppointment
     availableTimeSlot = '//*[contains(@placeholder, "Please Select One")]'
     selectOneTimeSlot = '//span[contains(text(),"10:30 PM - 11:00 PM")]'
     next = '//span[contains(text(), " Next")]'
-    MRN_field = '//input[@aria-required = "true" and contains(@data-placeholder, "MRN")]'
+    MRN = '//input[@aria-required = "true" and contains(@data-placeholder, "MRN")]'
     sex_radiobtn = '//*[@value="male"]'
-    lastName_field = '//input[@formcontrolname= "lastName"]'
-    firstName_field = '//input[@formcontrolname= "firstName"]'
-    dob_field = '//input[@formcontrolname= "dob"]'
-    dobDate_feild = '//div[contains(text(),"27")]'
-    email_field = '//input[@formcontrolname= "email"]'
-    mobileCCode_field = '//span[@class="country-selector-flag flag US"]'
-    selectCCode_field ='//*[@class = "label-wrapper" and contains(text(), "Pakistan")]'
-    insertNumber_field = '//input[@type= "tel"]'
-    reason_field = '//input[@formcontrolname= "reason"]'
+    lastName = '//input[@formcontrolname= "lastName"]'
+    firstName = '//input[@formcontrolname= "firstName"]'
+    dob = '//input[@formcontrolname= "dob"]'
+    dobDate = '//div[text()=" 1 "]'    
+    email = '//input[@formcontrolname= "email"]'
+    mobileCode = '//span[@class="country-selector-flag flag US"]'
+    selectCCode ='//*[@class = "label-wrapper" and contains(text(), "Pakistan")]'
+    insertNumber = '//input[@type= "tel"]'
+    reason = '//input[@formcontrolname= "reason"]'
     save = '//span[contains(text(), "Save")]'
 
 
@@ -49,9 +49,9 @@ export class VeeClinic_AddAppointment
 
     }
  // function for Schedule 
-    newAppointmentSchedule()
+ selectPatnerSiteAndFacility()
     {
-    action.SelectDropDownValueWithXpath(this.sPartnerSite, this.hospital)
+    action.SelectDropDownValueWithXpath(this.selectPartnerSite, this.hospital)
     action.wait()
     action.SelectDropDownValueWithXpath(this.selectFacility, this.facilityName)
     action.wait()
@@ -65,29 +65,27 @@ export class VeeClinic_AddAppointment
     action.wait()
 }
 // function for Patient Information 
-patientInformation(MRN_number,LastName,FirstName,MNum,Email,Reason)
+patientInformation(mrn_number, lName, fName, mNum, eemail, reason)
 {
-action.SetTextBy_Xpath(this.MRN_field, MRN_number)
+action.SetTextBy_Xpath(this.MRN, mrn_number)
 action.wait()
 action.ForceEnableElementBy_Xpath(this.sex_radiobtn)
 action.wait()
-action.SetTextBy_Xpath(this.lastName_field, LastName)
+action.SetTextBy_Xpath(this.lastName, lName)
 action.wait()
-action.SetTextBy_Xpath(this.firstName_field, FirstName)
+action.SetTextBy_Xpath(this.firstName, fName)
 action.wait()
-action.SelectDropDownValueWithXpath(this.dob_field,this.dobDate_feild)
+action.SelectDropDownValueWithXpath(this.dob,this.dobDate)
 action.wait()
-action.SelectmultipleForceDropDownValueWithXpath(this.mobileCCode_field, this.selectCCode_field)
+action.SelectmultipleForceDropDownValueWithXpath(this.mobileCode, this.selectCCode)
 action.wait()
-action.SetTextBy_Xpath(this.insertNumber_field, MNum)
+action.SetTextBy_Xpath(this.insertNumber, mNum)
 action.wait()
-action.SetTextBy_Xpath(this.email_field, Email)
+action.SetTextBy_Xpath(this.email, eemail)
 action.wait()
-action.SetTextBy_Xpath(this.reason_field, Reason)
+action.SetTextBy_Xpath(this.reason, reason)
 action.wait()
 action.ClickElementBy_Xpath(this.save)
 action.wait()
 }
-    
-
 }

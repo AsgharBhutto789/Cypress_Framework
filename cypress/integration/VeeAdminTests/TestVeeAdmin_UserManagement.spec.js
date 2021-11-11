@@ -61,18 +61,13 @@ describe('VeeAdmin Application User Group Test', function(){
              
         newusergrouppage.UserGroup_tab();
         console.log('Clicked on user management')
-        newusergrouppage.addGroup();
-        console.log('Clicked on Add group Button')
-
+       
         groupName = this.Addgroup_data.groupName + UniqueNumber        
         groupnum = newusergrouppage.groupList + groupName + newusergrouppage.groupList1
 
-        newusergrouppage.insertGroup(groupName);
+        newusergrouppage.addGroup(groupName);
         console.log('Insert group name')   
-        
-        newusergrouppage.supportCheck();
-        console.log('check on Support group checkbox')           
-    
+     
         action.wait();   
        action.Contains_byXpath(groupnum, groupName)
     
@@ -93,10 +88,8 @@ describe('VeeAdmin Application User Group Test', function(){
         newusergrouppage.selectMember()
         console.log('select member via search filter and check on check box')   
 
-        newusergrouppage.newAddedgroup(groupName)
-        console.log('Clicked on lastest added role')
-
-       action.ShouldVisibleInTable_ByXpath(newusergrouppage.AssertWith,"qaguy786@gmail.com")
+       action.ShouldVisibleInTable_ByXpath(newusergrouppage.AssertWith,this.Addgroup_data.memberId)
+       console.log('Verify that member added successfully with associated usergroup')  
 })
 
 })

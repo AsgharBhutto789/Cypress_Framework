@@ -24,7 +24,7 @@ export class VeeClinic_QuickAppointment
     deletepatientList =  '//td[text()=" '
     spacing = ' '
     deletepatientList1=  ' "]//following::button[1]'
-    confirm_delete ='//span[text()=" Yes "]'
+    confirm_PatientDelete ='//span[text()=" Yes "]'
     uploadpatientList =  '//td[text()=" '
     uploadpatientList1=  ' "]//following::button[2]//input[@type="file"]'
     viewDocumentList =  '//td[text()=" '
@@ -32,12 +32,8 @@ export class VeeClinic_QuickAppointment
     viewUploadDocument = '//span[text()=" View "]'
     closeViewpop = '//span[text()="X"]'
     deletedocument = '//span[text()=" Delete "]'
-    confirm_delete1 ='//span[text()="Yes"]'
+    confirm_DocumentDelete ='//span[text()="Yes"]'
     homeClick = '//i[@class= "icon_vm_refresh"]'
-
-
-    
-    
 
     quickAppointment()
     {
@@ -46,7 +42,7 @@ export class VeeClinic_QuickAppointment
     }
 
 //Function for Adding values only in drop-Down
-    quickAppointmentSchedule()
+    selectPatnerSiteAndFacility()
     {
     action.SelectmultipleForceDropDownValueWithXpath(this.clickPartnerSite_DD, this.sHospital)
     action.wait()
@@ -76,12 +72,12 @@ export class VeeClinic_QuickAppointment
     action.wait()
     }
     //Function for delete quick appointment 
-    deletequickpatient(firstname2)
+    deleteQuickPatient(firstname)
     {
-    const patient = this.deletepatientList + firstname2+ this.deletepatientList1
+    const patient = this.deletepatientList + firstname+ this.deletepatientList1
     action.ForceEnableElementBy_Xpath(patient)
     action.wait()
-    action.ClickElementBy_Xpath(this.confirm_delete)
+    action.ClickElementBy_Xpath(this.confirm_PatientDelete)
      }
      //Function for adding space in Xpath 
      newSpace()
@@ -89,29 +85,29 @@ export class VeeClinic_QuickAppointment
         this.spacing
     }
     //Function for click on upload Document
-    uploadquickpatient(firstname2,fileName)
+    uploadQuickPatient(firstname,fileName)
     {
-        const patient = this.uploadpatientList + firstname2+ this.uploadpatientList1
+        const patient = this.uploadpatientList + firstname+ this.uploadpatientList1
         action.AttachFile(patient,fileName) 
         action.wait()
     }
 
     //Function for click on View Button 
-    viewDocument(firstname2)
+    viewDocument(firstname)
     {
-        const patient = this.viewDocumentList + firstname2+ this.viewDocumentList1
+        const patient = this.viewDocumentList + firstname+ this.viewDocumentList1
         action.ClickElementBy_Xpath(patient) 
         action.wait()
-    }
-    viewUploadedDocument()
-    {
-    action.ClickElementBy_Xpath(this.viewUploadDocument)
+        action.ClickElementBy_Xpath(this.viewUploadDocument)
     action.wait()
     action.ClickElementBy_Xpath(this.closeViewpop)
     action.wait()
+    }
+    deleteDocument()
+    {
     action.ClickElementBy_Xpath(this.deletedocument)
     action.wait()
-    action.ClickElementBy_Xpath(this.confirm_delete1)
+    action.ClickElementBy_Xpath(this.confirm_DocumentDelete)
     action.wait()
     action.ForceEnableElementBy_Xpath(this.homeClick)
     action.wait()

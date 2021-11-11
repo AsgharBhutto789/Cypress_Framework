@@ -8,14 +8,14 @@ const newVeeClinic_QuickAppointment = new VeeClinic_QuickAppointment()
     current = current ? current : '';
     return length ? rand(--length, "ABCDEFGHIJKLMNOPQRSTUVWXTZabcdefghiklmnopqrstuvwxyz".charAt(Math.floor(Math.random() * 99)) + current) : current;
     }
-    var firstname2 
-    var  lastname2
-    var mix
+    var firstname 
+    var lastname
+    var fullName
     const action= new Action_Class
 
 /// <reference types="cypress" />
 //Test Scenerio
-describe('VeeClinic Application Login Test', function(){
+describe('VeeClinic Quick Appointment Test', function(){
 
     beforeEach(function(){
 // Fixture is used for search the files with the specified name within the fixturesFolder 
@@ -41,7 +41,7 @@ beforeEach(function(){
      })
 })
 // go to url with credencials
-    it('VeeClinic Login' , function(){
+    it('Create Quick Appointment' , function(){
 
     loginpage.navigate(this.url.veeclinic_url);
     console.log('Navigated to VeeClinic URL')
@@ -54,43 +54,36 @@ beforeEach(function(){
 
     action.ShouldHave(loginpage.getname, "Khatri, R")
     console.log('User must be logged in with the Specified User, User name must be displayed')
-    })
-
-    // create quick appointment
-    it('Quick Appointment' , function(){
-
+  
     newVeeClinic_QuickAppointment.quickAppointment()
     console.log('Clicking on quick appointment button, form should be display')
 
-    newVeeClinic_QuickAppointment.quickAppointmentSchedule()
+    newVeeClinic_QuickAppointment.selectPatnerSiteAndFacility()
     console.log('selecting all drop-down values')
 
-    firstname2 = this.quick_data.FirstName + rand(10)
-    lastname2 =  this.quick_data.LastName + rand(10)
+    firstname = this.quick_data.FirstName + rand(10)
+    lastname =  this.quick_data.LastName + rand(10)
 
-    newVeeClinic_QuickAppointment.insertFormDetails(firstname2,lastname2,this.quick_data.MNum,this.quick_data.Email,this.quick_data.Reason)
+    newVeeClinic_QuickAppointment.insertFormDetails(firstname,lastname,this.quick_data.MNum,this.quick_data.Email,this.quick_data.Reason)
     console.log('filling information in all feilds and Submit')
 
     const fileName  = 'veeone.png';
-    mix = firstname2+newVeeClinic_QuickAppointment.spacing+ lastname2
-    newVeeClinic_QuickAppointment.uploadquickpatient(mix,fileName);
+    fullName = firstname+newVeeClinic_QuickAppointment.spacing+ lastname
+    newVeeClinic_QuickAppointment.uploadQuickPatient(fullName,fileName);
     console.log('Uploaded Document to added patient')
     action.wait()
 
-    newVeeClinic_QuickAppointment.viewDocument(mix);
+    newVeeClinic_QuickAppointment.viewDocument(fullName);
     console.log('click on View button of  added patient')
 
-    newVeeClinic_QuickAppointment.viewUploadedDocument()
-    console.log('View upload document ')
-
-  
+    newVeeClinic_QuickAppointment.deleteDocument()
+    console.log('deleting uploaded document ')
 
 })
 
-
 //create quick appointment
 it('Delete Appointment' , function(){  
-newVeeClinic_QuickAppointment.deletequickpatient(mix)
+newVeeClinic_QuickAppointment.deleteQuickPatient(fullName)
 console.log('delete added new quick patient')
 })
 

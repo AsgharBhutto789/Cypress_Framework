@@ -25,31 +25,20 @@ UserGroup_tab()
     action.wait()
 }
 
-//Function for clicking on add group button
-addGroup()
+//Function for Insert Group
+addGroup(groupnum)
 {
     action.ClickElementBy_Xpath(this.addNewGroup_btn)
     action.wait()
-}
-
-//Function for Insert Group
-insertGroup(groupnum)
-{
-   
     action.SetText(this.groupName_Feilds, groupnum)
     action.wait()
-    action.ClickElementBy_Xpath(this.save_btn)
-
-}
-
-
-//Function for check on Support group
-supportCheck()
-{
-   
     action.ForceEnableElementBy_Xpath(this.supportGroup_checkbox)
     action.wait()
+    action.ClickElementBy_Xpath(this.save_btn)
 }
+
+
+
 
  //Function for clicking on added added
  newAddedgroup(groupName)
@@ -70,7 +59,6 @@ addMember()
 searchMember(memberId)
 {
     action.SetTextBy_Xpath(this.searchMemberfilter,memberId)
-   
     action.wait()
 }
 

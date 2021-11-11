@@ -34,7 +34,7 @@ describe('VeeAdmin Application pending Specialist Test', function(){
         })
         
     // It blog defines that this is the test case
-    it('Go to login' , function(){
+    it('Search Pending Speacialist' , function(){
         
     
         loginpage.navigate(this.data.url);
@@ -59,9 +59,6 @@ describe('VeeAdmin Application pending Specialist Test', function(){
         newpendingspecialistpage.goToPendingSpecialist();
         console.log('Clicked on user pending speacialist')
  
-    })
-    it('Search pending specialist' , function(){
-
         newpendingspecialistpage.searchName(this.AddPendingSpecialist_data.firstnameSearch)
         console.log('Insert pending speacialist name')
 

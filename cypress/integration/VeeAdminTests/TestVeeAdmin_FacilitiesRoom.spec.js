@@ -16,7 +16,7 @@ var UniqueNumber= `${Math.floor(Math.random() * 1000)}`
 
 
 //Test Scenerio
-describe('VeeAdmin CRUD FacilityRoom', function(){
+describe('VeeAdmin Facility Room', function(){
 
     //part of before hook
         beforeEach(function(){
