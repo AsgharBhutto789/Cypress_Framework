@@ -88,7 +88,7 @@ export class VeeClinic_QuickAppointment
     uploadQuickPatient(firstname,fileName)
     {
         const patient = this.uploadpatientList + firstname+ this.uploadpatientList1
-        action.AttachFile(patient,fileName) 
+        action.AttachFile_By_Xpath(patient,fileName) 
         action.wait()
     }
 

@@ -1,8 +1,11 @@
 import {VeeClinic_LoginPage} from "../../Pages/VeeClinicPages/Page_VeeClinicLogin"  
 import {Action_Class} from "../../Actions/Page_Actions"
-import {VeeClinic_Patients} from "../../Pages/VeeClinicPages/Page_VeeClinicPatients"  
+import {VeeClinic_Patients} from "../../Pages/VeeClinicPages/Page_VeeClinicPatients" 
+import {VeeClinic_MenusPage} from "../../Pages/VeeClinicPages/Page_VeeClinicMenus" 
+
 const loginpage = new VeeClinic_LoginPage()
 const newVeeClinic_Patients = new VeeClinic_Patients()
+const menupage = new VeeClinic_MenusPage()
 
 const action= new Action_Class
 function rand(length, current) {
@@ -11,7 +14,7 @@ function rand(length, current) {
     }
 /// <reference types="cypress" />
 //Test Scenerio
-describe('VeeClinic Application Login Test', function(){
+describe('VeeClinic Patients Tab Test', function(){
 
     beforeEach(function(){
 // Fixture is used for search the files with the specified name within the fixturesFolder 
@@ -37,7 +40,7 @@ beforeEach(function(){
      })
 })
 // go to url with credencials
-    it('VeeClinic Login' , function(){
+    it('Go to Patient' , function(){
 
     loginpage.navigate(this.url.veeclinic_url);
     console.log('Navigated to VeeClinic URL')
@@ -50,24 +53,25 @@ beforeEach(function(){
 
     action.ShouldHave(loginpage.getname, "Khatri, R")
     console.log('User must be logged in with the Specified User, User name must be displayed')
-    action.wait()
-    })
+    
 
-    it('Go to Patient' , function(){
-        newVeeClinic_Patients.patient_module()        
-        console.log('Clicking on patients tab, form should be display')
-        newVeeClinic_Patients.search_Patient('{enter}')
-        action.wait()
-        newVeeClinic_Patients.search_Patient(this.patients_data.SearchName)
-        newVeeClinic_Patients.search_Patient('{enter}')
-        newVeeClinic_Patients.detail()
-        newVeeClinic_Patients.formUpdate(this.patients_data.firstName+rand(5),this.patients_data.lastName,this.patients_data.Email)
-    })
+    menupage.navigateToTab("Patient") 
+    console.log('Navigate to patient tab ')
 
-    it('uplaad patient document' , function(){
+    
+    newVeeClinic_Patients.search_Patient(this.patients_data.SearchName)
+    console.log('Search patient via name')
+
+    newVeeClinic_Patients.detail()
+    console.log('Click on details button on associated result')
+
+    newVeeClinic_Patients.editPatientDetails(this.patients_data.firstName+rand(5),this.patients_data.lastName,this.patients_data.Email)
+    console.log('Updating the Patient details')
+})
+
+    it('Upload Patient Document' , function(){
         const fileName  = 'veeone.png';
-        newVeeClinic_Patients.upload_document(fileName)
-        action.wait()
+        newVeeClinic_Patients.uploadDocument(fileName)
     })
 
 })

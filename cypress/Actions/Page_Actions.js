@@ -3,6 +3,15 @@
       export class Action_Class{
 
 
+
+      //function for hit enter
+      Enter(locator){
+
+      var elem= locator
+      cy.get(elem).type('{enter}');
+      
+      }
+
       //function for click operation
       ClickElement(locator){
 
@@ -187,7 +196,7 @@
       cy.xpath(elem).click();
       }
 
-      AttachFile(locator,fileName){
+      AttachFile_By_Xpath(locator,fileName){
 
       //  cy.xpath().click   
       var elem= locator
