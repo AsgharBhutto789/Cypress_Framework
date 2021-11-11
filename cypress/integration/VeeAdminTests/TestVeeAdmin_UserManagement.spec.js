@@ -99,18 +99,10 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
         newusergrouppage.selectMember()
         console.log('select member via search filter and check on check box')   
 
-        // newusergrouppage.searchMember('{enter}')
-        // console.log('Insert Member name')  
-
         newusergrouppage.newAddedgroup(groupName)
         console.log('Clicked on lastest added role')
 
-        action.ShouldVisibleInTable_ByXpath(newusergrouppage.AssertWith,"qaguy786@gmail.com")
-
-   
-    
-    })
-
+       action.ShouldVisibleInTable_ByXpath(newusergrouppage.AssertWith,"qaguy786@gmail.com")
 })
 
-
+})
