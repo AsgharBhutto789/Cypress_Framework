@@ -16,7 +16,7 @@ var groupnum
 /// <reference types="cypress" />
 
 //Test Scenerio
-describe('VeeAdmin Application CRUD Add Role Test', function(){
+describe('VeeAdmin Application User Group Test', function(){
 
     //part of before hook
     beforeEach(function(){
@@ -38,9 +38,8 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
         })
         
     // It blog defines that this is the test case
-    it('Go to login' , function(){
-        
-    
+
+    it('Add New group' , function(){
         loginpage.navigate(this.data.url);
         console.log('Navigated to VeeAdmin URL')
     
@@ -62,11 +61,6 @@ describe('VeeAdmin Application CRUD Add Role Test', function(){
              
         newusergrouppage.UserGroup_tab();
         console.log('Clicked on user management')
- 
-    })
-
-    it('Add New group' , function(){
-   
         newusergrouppage.addGroup();
         console.log('Clicked on Add group Button')
 
