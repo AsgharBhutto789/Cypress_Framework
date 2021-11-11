@@ -63,4 +63,11 @@ beforeEach(function(){
         newVeeClinic_Patients.detail()
         newVeeClinic_Patients.formUpdate(this.patients_data.firstName+rand(5),this.patients_data.lastName,this.patients_data.Email)
     })
+
+    it('uplaad patient document' , function(){
+        const fileName  = 'veeone.png';
+        newVeeClinic_Patients.upload_document(fileName)
+        action.wait()
+    })
+
 })

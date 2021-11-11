@@ -15,7 +15,8 @@ export class VeeClinic_Patients
     email_fields = '//input[@formcontrolname = "email"]'
     dob_dd = '//input[@data-placeholder="Date of Birth"]'
     dob_val = '//div[text()=" 10 "]'
-    update_btn = '//span[text()=" Update "]'
+    upload_btn = '//input[@type="file"]'
+
 
 
 
@@ -58,7 +59,13 @@ export class VeeClinic_Patients
         action.wait()
         action.SelectDropDownValueWithXpath(this.dob_dd,this.dob_val)
         action.wait()
-        action.ClickElementBy_Xpath(this.update_btn)
+        //action.ClickElementBy_Xpath(this.update_btn)
 
+    }
+
+    upload_document(fileName)
+    {
+        action.wait()
+        action.AttachFile(this.upload_btn,fileName) 
     }
 }
