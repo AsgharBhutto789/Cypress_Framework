@@ -5,14 +5,14 @@ import {VeeAdmin_ChangePassword} from "../../Pages/VeeAdminPages/Page_VeeAdminCh
 import { VeeAdmin_MenusPage} from "../../Pages/VeeAdminPages/Page_VeeAdminMeus"
 const loginpage= new VeeAdmin_LoginPage
 const dashboardpage= new VeeAdmin_DashboardPage
-const newChangePasswrod = new VeeAdmin_ChangePassword
+const changePasswordpage = new VeeAdmin_ChangePassword
 const menupage= new VeeAdmin_MenusPage
 const action= new Action_Class
 
 /// <reference types="cypress" />
 
 //Test Scenerio
-describe('VeeAdmin Application User Group Test', function(){
+describe('VeeAdmin Application Change Password Test', function(){
 
     //part of before hook
     beforeEach(function(){
@@ -50,7 +50,7 @@ describe('VeeAdmin Application User Group Test', function(){
         action.ShouldHave(loginpage.getname, "automation, a")
         console.log('User must be logged in with the Specified User, User name must be displayed')
     
-        newChangePasswrod.changePass(this.changePass_data.pass,this.changePass_data.newpass)
+        changePasswordpage.changePassword(this.changePass_data.pass,this.changePass_data.newpass)
         console.log('Navigate to profile change password tab and updating the password')
 
         menupage.navigateToTab("Logout")
@@ -69,7 +69,7 @@ describe('VeeAdmin Application User Group Test', function(){
         console.log('User must be logged in with the Specified User with new password, User name must be displayed')
 
         // Reverting the passworrd back to original for further test case execution
-        newChangePasswrod.revertPassword(this.changePass_data.newpass, this.changePass_data.pass)
+        changePasswordpage.revertPassword(this.changePass_data.newpass, this.changePass_data.pass)
         console.log('Clicked on Edit Profile icon/ button')
 
         menupage.navigateToTab("Logout")

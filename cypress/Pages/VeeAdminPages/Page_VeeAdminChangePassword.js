@@ -11,11 +11,11 @@ export class VeeAdmin_ChangePassword
     currentPassword = 'input[data-placeholder="Current Password"]'
     newPassword ='input[data-placeholder="New Password"]'
     confirmPassword = 'input[data-placeholder="Confirm Password"]'
-    changePassword_btn = 'button[class= "btn-vm-auth"]'
-    Logout = 'i[class= "icon_vm_logout"]'
+    changePassword_btn = '.btn-vm-auth'
+   
 
-//Function for clicking on user manangement tab
-changePass(oldPass, newpass)
+//Function for changing password
+changePassword(oldPass, newpass)
 {  
     action.ForceEnableElement(this.profile_tab)
     action.wait()
