@@ -1,8 +1,9 @@
-{
+
+  {
     "url": "https://qa-aws.veemed.com/admin/#/login",
     "email": "rahim@veemed.com",
     "pass": "Test@12345",
-    "fname": "Test@12345"
-
+    "email2": "adminautomation@guerrillamail.net",
+    "pass2": "Supreme@123"
+   
   }
-  
