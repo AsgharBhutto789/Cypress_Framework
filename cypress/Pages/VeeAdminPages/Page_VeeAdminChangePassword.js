@@ -12,6 +12,7 @@ export class VeeAdmin_ChangePassword
     newPassword ='input[data-placeholder="New Password"]'
     confirmPassword = 'input[data-placeholder="Confirm Password"]'
     changePassword_btn = '.btn-vm-auth'
+    
    
 
 //Function for changing password

@@ -52,5 +52,9 @@ describe('VeeAdmin Application Change Password Test', function(){
     
         action.ShouldHave(loginpage.getname, "automation, a")
         console.log('User must be logged in with the Specified User, User name must be displayed')
+       
+        ProfileUpdatepage.EditProfileWork(this.updateprofile_data.newlName,this.updateprofile_data.newfName,this.updateprofile_data.newadd1,this.updateprofile_data.newadd2,this.updateprofile_data.newzCode,this.updateprofile_data.newcity1)
+
+
     })
 })

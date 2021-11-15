@@ -1,7 +1,15 @@
 {
-    "url": "https://qa-aws.veemed.com/admin/#/login",
-    "email": "adminautomation@guerrillamail.net",
-    "pass": "Supreme@123",
-    "newpass": "Test@123"
+    "newfName": "admins",
+    "newlName": "automations",
+    "newadd1": "street3",
+    "newadd2": "Street4",
+    "newzCode": "65300",
+    "newcity1": "khi",
 
-}
+    "oldfName": "admin",
+    "oldlName": "automation",
+    "oldadd1": "street1",
+    "oldadd2": "Street2",
+    "oldzCode": "65200",
+    "oldcity1": "khi"
+  }
