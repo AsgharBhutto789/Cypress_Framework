@@ -74,6 +74,13 @@ export class VeeAdmin_MenusPage{
 
 
      }
+     if(tabname == "Logout")
+     {
+         
+    action.ForceEnableElement(this.logout_menu)
+
+
+     }
 
  
     }
